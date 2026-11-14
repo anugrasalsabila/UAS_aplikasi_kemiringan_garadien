@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { TestKind, TestPart } from '@gradika/shared';
 import { AppShell } from '../../components/AppShell';
+import { Mascot } from '../../components/Mascot';
 import { assessments } from '../../content';
 import { autoScore, isPartCorrect, scoreTest } from '../../engine/research';
 import { db, type TestRecord } from '../../offline/db';
@@ -49,6 +50,9 @@ export function ResultsPage() {
   return (
     <AppShell title="Skor & Pembahasan" back="/">
       <section className="rounded-card bg-mint p-4 text-center ring-1 ring-mint-strong">
+        <div className="flex justify-center">
+          <Mascot mood="semangat" size={88} />
+        </div>
         <p className="text-small text-muted">Nilai akhirmu</p>
         <p className="text-[3rem] font-bold leading-none text-primary">{post.percent}</p>
         <p className="mt-1">

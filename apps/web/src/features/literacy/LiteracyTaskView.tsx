@@ -5,6 +5,8 @@ import type { ChoiceQuestion, LiteracyTask } from '@gradika/shared';
 import { Button } from '../../components/Button';
 import { ContextFigure } from '../../components/ContextFigure';
 import { LoadRating } from '../../components/LoadRating';
+import { Mascot } from '../../components/Mascot';
+import { TwoPane } from '../../components/TwoPane';
 import {
   factsFeedback,
   gradeChoice,
@@ -154,175 +156,189 @@ export function LiteracyTaskView({ task, onDone, isLast }: Props) {
   };
 
   return (
-    <div className="flex flex-col gap-4">
-      <h2 className="text-h2">{task.title}</h2>
-      <ContextFigure figure={task.figure} />
+    <TwoPane
+      left={
+        <>
+          <h2 className="text-h2">{task.title}</h2>
+          <ContextFigure figure={task.figure} />
 
-      <Stepper current={phaseIndex} />
+          {/* Ringkasan tahap yang sudah selesai */}
+          {summaries.map((s, i) => (
+            <p key={i} className="rounded-btn bg-mint px-3 py-2 text-small">
+              <strong>✓ {PHASE_INFO[PHASES[i]!].label}:</strong> {s}
+            </p>
+          ))}
+        </>
+      }
+      right={
+        <>
+          <Stepper current={phaseIndex} />
 
-      {/* Ringkasan tahap yang sudah selesai */}
-      {summaries.map((s, i) => (
-        <p key={i} className="rounded-btn bg-mint px-3 py-2 text-small">
-          <strong>✓ {PHASE_INFO[PHASES[i]!].label}:</strong> {s}
-        </p>
-      ))}
-
-      {!finished && rating !== 'asking' && (
-        <section className="space-y-3 rounded-card bg-surface p-4 shadow-sm ring-1 ring-mint-strong">
-          <h3 className="text-h2">
-            {PHASE_INFO[phase].icon} {phaseIndex + 1}. {PHASE_INFO[phase].label}
-            {PHASE_INFO[phase].pisa && (
-              <span className="ml-2 text-small font-normal text-muted">
-                ({PHASE_INFO[phase].pisa})
-              </span>
-            )}
-          </h3>
-
-          {phase === 'understand' && (
-            <>
-              <div className="space-y-1">
-                {task.story.map((s, i) => (
-                  <p key={i}>{s}</p>
-                ))}
-              </div>
-              <p className="text-small text-muted">
-                Ketuk info yang kamu butuhkan untuk menghitung.
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {task.facts.map((f) => {
-                  const on = selectedFacts.has(f.id);
-                  return (
-                    <button
-                      key={f.id}
-                      type="button"
-                      disabled={solved}
-                      aria-pressed={on}
-                      onClick={() =>
-                        setSelectedFacts((prev) => {
-                          const next = new Set(prev);
-                          if (next.has(f.id)) next.delete(f.id);
-                          else next.add(f.id);
-                          return next;
-                        })
-                      }
-                      className={`min-h-touch rounded-full px-3 text-small ring-1 transition ${
-                        on ? 'bg-lemon-strong font-bold ring-text' : 'bg-lemon ring-lemon-strong'
-                      } ${revealed && f.relevant ? 'outline outline-2 outline-primary' : ''}`}
-                    >
-                      {on ? '✓ ' : ''}
-                      {f.text}
-                    </button>
-                  );
-                })}
-              </div>
-            </>
-          )}
-
-          {(phase === 'formulate' || phase === 'interpret') && (
-            <ChoiceList
-              q={phase === 'formulate' ? task.formulate : task.interpret}
-              choice={choice}
-              onChoose={setChoice}
-              disabled={solved}
-              reveal={revealed || solved}
-            />
-          )}
-
-          {phase === 'employ' && (
-            <>
-              <p>{task.employ.prompt}</p>
-              <label className="flex items-center gap-2">
-                <span className="text-math font-bold">m =</span>
-                <input
-                  value={numeric}
-                  disabled={solved}
-                  onChange={(e) => setNumeric(e.target.value)}
-                  className="min-h-touch w-32 rounded-btn border border-mint-strong bg-lemon px-3 text-math"
-                  aria-label="Hasil hitungan"
-                  autoComplete="off"
-                />
-                {task.employ.unit && (
-                  <span className="text-small text-muted">{task.employ.unit}</span>
+          {!finished && rating !== 'asking' && (
+            <section className="space-y-3 rounded-card bg-surface p-4 shadow-sm ring-1 ring-mint-strong">
+              <h3 className="text-h2">
+                {PHASE_INFO[phase].icon} {phaseIndex + 1}. {PHASE_INFO[phase].label}
+                {PHASE_INFO[phase].pisa && (
+                  <span className="ml-2 text-small font-normal text-muted">
+                    ({PHASE_INFO[phase].pisa})
+                  </span>
                 )}
-              </label>
-              {!hintOpen && !solved && (
-                <Button
-                  variant="ghost"
-                  onClick={() => {
-                    setHintOpen(true);
-                    logEvent('hint_opened', { itemId: `${task.id}:employ`, level: 1 });
-                  }}
-                >
-                  💡 Butuh petunjuk?
-                </Button>
+              </h3>
+
+              {phase === 'understand' && (
+                <>
+                  <div className="space-y-1">
+                    {task.story.map((s, i) => (
+                      <p key={i}>{s}</p>
+                    ))}
+                  </div>
+                  <p className="text-small text-muted">
+                    Ketuk info yang kamu butuhkan untuk menghitung.
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {task.facts.map((f) => {
+                      const on = selectedFacts.has(f.id);
+                      return (
+                        <button
+                          key={f.id}
+                          type="button"
+                          disabled={solved}
+                          aria-pressed={on}
+                          onClick={() =>
+                            setSelectedFacts((prev) => {
+                              const next = new Set(prev);
+                              if (next.has(f.id)) next.delete(f.id);
+                              else next.add(f.id);
+                              return next;
+                            })
+                          }
+                          className={`min-h-touch rounded-full px-3 text-small ring-1 transition ${
+                            on
+                              ? 'bg-lemon-strong font-bold ring-text'
+                              : 'bg-lemon ring-lemon-strong'
+                          } ${revealed && f.relevant ? 'outline outline-2 outline-primary' : ''}`}
+                        >
+                          {on ? '✓ ' : ''}
+                          {f.text}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </>
               )}
-              {hintOpen && (
-                <p className="rounded-btn bg-mint px-3 py-2 text-small">💡 {task.employ.hint}</p>
+
+              {(phase === 'formulate' || phase === 'interpret') && (
+                <ChoiceList
+                  q={phase === 'formulate' ? task.formulate : task.interpret}
+                  choice={choice}
+                  onChoose={setChoice}
+                  disabled={solved}
+                  reveal={revealed || solved}
+                />
               )}
-              {revealed && !solved && (
-                <p className="text-small">
-                  Jawabannya: <strong>m = {task.employ.answer}</strong>
+
+              {phase === 'employ' && (
+                <>
+                  <p>{task.employ.prompt}</p>
+                  <label className="flex items-center gap-2">
+                    <span className="text-math font-bold">m =</span>
+                    <input
+                      value={numeric}
+                      disabled={solved}
+                      onChange={(e) => setNumeric(e.target.value)}
+                      className="min-h-touch w-32 rounded-btn border border-mint-strong bg-lemon px-3 text-math"
+                      aria-label="Hasil hitungan"
+                      autoComplete="off"
+                    />
+                    {task.employ.unit && (
+                      <span className="text-small text-muted">{task.employ.unit}</span>
+                    )}
+                  </label>
+                  {!hintOpen && !solved && (
+                    <Button
+                      variant="ghost"
+                      onClick={() => {
+                        setHintOpen(true);
+                        logEvent('hint_opened', { itemId: `${task.id}:employ`, level: 1 });
+                      }}
+                    >
+                      💡 Butuh petunjuk?
+                    </Button>
+                  )}
+                  {hintOpen && (
+                    <p className="rounded-btn bg-mint px-3 py-2 text-small">
+                      💡 {task.employ.hint}
+                    </p>
+                  )}
+                  {revealed && !solved && (
+                    <p className="text-small">
+                      Jawabannya: <strong>m = {task.employ.answer}</strong>
+                    </p>
+                  )}
+                </>
+              )}
+
+              {feedback && !solved && (
+                <p className="rounded-btn bg-lemon px-3 py-2 ring-1 ring-lemon-strong" role="alert">
+                  ⚠ {feedback}
                 </p>
               )}
-            </>
+              {solved && (
+                <p className="rounded-btn bg-mint px-3 py-2" aria-live="polite">
+                  <strong className="text-success">✓ Benar!</strong> {correctNote(task, phase)}
+                </p>
+              )}
+
+              {solved ? (
+                <Button
+                  onClick={
+                    phaseIndex === PHASES.length - 1 ? () => setPhaseIndex(PHASES.length) : goNext
+                  }
+                >
+                  {phaseIndex === PHASES.length - 1 ? 'Selesai ✓' : 'Tahap berikutnya →'}
+                </Button>
+              ) : revealed ? (
+                <Button onClick={accept}>Saya mengerti, lanjut →</Button>
+              ) : (
+                <Button
+                  onClick={
+                    phase === 'understand'
+                      ? checkUnderstand
+                      : phase === 'employ'
+                        ? checkEmploy
+                        : () => checkChoice(phase === 'formulate' ? task.formulate : task.interpret)
+                  }
+                  disabled={
+                    (phase === 'understand' && selectedFacts.size === 0) ||
+                    ((phase === 'formulate' || phase === 'interpret') && choice === null) ||
+                    (phase === 'employ' && numeric.trim() === '')
+                  }
+                >
+                  Periksa
+                </Button>
+              )}
+            </section>
           )}
 
-          {feedback && !solved && (
-            <p className="rounded-btn bg-lemon px-3 py-2 ring-1 ring-lemon-strong" role="alert">
-              ⚠ {feedback}
-            </p>
-          )}
-          {solved && (
-            <p className="rounded-btn bg-mint px-3 py-2" aria-live="polite">
-              <strong className="text-success">✓ Benar!</strong> {correctNote(task, phase)}
-            </p>
-          )}
+          {rating === 'asking' && <LoadRating onRate={rate} />}
 
-          {solved ? (
-            <Button
-              onClick={
-                phaseIndex === PHASES.length - 1 ? () => setPhaseIndex(PHASES.length) : goNext
-              }
-            >
-              {phaseIndex === PHASES.length - 1 ? 'Selesai ✓' : 'Tahap berikutnya →'}
-            </Button>
-          ) : revealed ? (
-            <Button onClick={accept}>Saya mengerti, lanjut →</Button>
-          ) : (
-            <Button
-              onClick={
-                phase === 'understand'
-                  ? checkUnderstand
-                  : phase === 'employ'
-                    ? checkEmploy
-                    : () => checkChoice(phase === 'formulate' ? task.formulate : task.interpret)
-              }
-              disabled={
-                (phase === 'understand' && selectedFacts.size === 0) ||
-                ((phase === 'formulate' || phase === 'interpret') && choice === null) ||
-                (phase === 'employ' && numeric.trim() === '')
-              }
-            >
-              Periksa
-            </Button>
+          {finished && (
+            <section className="rounded-card bg-lemon p-4 text-center ring-1 ring-lemon-strong">
+              <div className="flex justify-center">
+                <Mascot mood="senang" size={80} />
+              </div>
+              <p className="text-h2">Tugas selesai ✓</p>
+              <p className="mt-1">
+                {firstTryResults.filter(Boolean).length} dari 4 tahap benar pada percobaan pertama.
+              </p>
+              <Button className="mt-3 w-full" onClick={onDone}>
+                {isLast ? 'Selesai' : 'Tugas berikutnya →'}
+              </Button>
+            </section>
           )}
-        </section>
-      )}
-
-      {rating === 'asking' && <LoadRating onRate={rate} />}
-
-      {finished && (
-        <section className="rounded-card bg-lemon p-4 text-center ring-1 ring-lemon-strong">
-          <p className="text-h2">Tugas selesai ✓</p>
-          <p className="mt-1">
-            {firstTryResults.filter(Boolean).length} dari 4 tahap benar pada percobaan pertama.
-          </p>
-          <Button className="mt-3 w-full" onClick={onDone}>
-            {isLast ? 'Selesai' : 'Tugas berikutnya →'}
-          </Button>
-        </section>
-      )}
-    </div>
+        </>
+      }
+    />
   );
 }
 

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { TestKind } from '@gradika/shared';
 import { AppShell } from '../../components/AppShell';
+import { Mascot } from '../../components/Mascot';
 import { moduleIndex } from '../../content';
 import { db } from '../../offline/db';
 import { firstName, getProfile } from '../../offline/profile';
@@ -16,6 +17,16 @@ const routes: Record<string, string> = {
   M3: '/m3/grafik',
   M4: '/m4/dua-titik',
   M5: '/m5/sekitar-kita',
+};
+
+/** Ikon kecil per modul (hiasan ringan di layar non-belajar). */
+const icons: Record<string, string> = {
+  M0: '📍',
+  M1: '⛰️',
+  M2: '↗️',
+  M3: '📊',
+  M4: '✏️',
+  M5: '🏠',
 };
 
 type TestStatus = 'belum' | 'mengerjakan' | 'selesai';
@@ -73,11 +84,28 @@ export function LearningMapPage() {
         </Link>
       }
     >
-      <section className="rounded-card bg-lemon p-4 ring-1 ring-lemon-strong">
-        <p className="text-h2">Halo{name ? `, ${name}` : ''}! 👋</p>
-        <p className="mt-1">
-          Belajar gradien satu langkah demi satu langkah. Kamu yang atur temponya.
-        </p>
+      <section className="flex items-center gap-4 rounded-card bg-lemon p-4 ring-1 ring-lemon-strong md:p-6">
+        <Mascot mood="hai" size={88} />
+        <div className="flex-1">
+          <p className="text-h2">Halo{name ? `, ${name}` : ''}! 👋</p>
+          <p className="mt-1">
+            Aku Gradi. Ayo belajar gradien satu langkah demi satu langkah. Kamu yang atur temponya.
+          </p>
+          <div className="mt-3">
+            <div className="flex justify-between text-small">
+              <span>Kemajuanmu</span>
+              <span>
+                {completed.size} dari {moduleIndex.length} modul ⭐
+              </span>
+            </div>
+            <div className="mt-1 h-3 overflow-hidden rounded-full bg-surface ring-1 ring-lemon-strong">
+              <div
+                className="h-full rounded-full bg-primary"
+                style={{ width: `${(completed.size / moduleIndex.length) * 100}%` }}
+              />
+            </div>
+          </div>
+        </div>
       </section>
 
       {restored && (
@@ -89,7 +117,7 @@ export function LearningMapPage() {
       <TestCard kind="pretest" status={tests.pretest} />
 
       <h2 className="text-h2">Peta belajar</h2>
-      <ol className="space-y-3">
+      <ol className="grid gap-3 md:grid-cols-2">
         {moduleIndex.map((m, i) => {
           const open = isOpen(i);
           const done = completed.has(m.id);
@@ -108,6 +136,9 @@ export function LearningMapPage() {
                 aria-hidden
               >
                 {badge}
+              </span>
+              <span className="text-h1" aria-hidden>
+                {icons[m.id]}
               </span>
               <span className="flex-1">
                 <span className="block font-bold">
@@ -133,14 +164,14 @@ export function LearningMapPage() {
               {open && to ? (
                 <Link
                   to={to}
-                  className="block rounded-card bg-surface p-3 shadow-sm ring-1 ring-mint-strong transition hover:bg-mint"
+                  className="block h-full rounded-card bg-surface p-3 shadow-sm ring-1 ring-mint-strong transition hover:-translate-y-0.5 hover:bg-mint"
                   aria-label={`${m.id} ${m.title}${done ? ', selesai' : ''}`}
                 >
                   {content}
                 </Link>
               ) : (
                 <div
-                  className="rounded-card bg-surface/60 p-3 ring-1 ring-grid"
+                  className="h-full rounded-card bg-surface/60 p-3 ring-1 ring-grid"
                   aria-label={`${m.id} ${m.title}, terkunci`}
                 >
                   {content}

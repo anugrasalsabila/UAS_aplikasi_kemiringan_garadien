@@ -15,6 +15,8 @@ export type TimelineAction =
   | { type: 'play' }
   | { type: 'pause' }
   | { type: 'replay' }
+  /** Mulai lagi dari langkah 1 (tombol "Ulangi"). */
+  | { type: 'restart' }
   | { type: 'next' }
   | { type: 'goto'; index: number }
   | { type: 'tick'; dt: number; durationMs: number };
@@ -37,6 +39,8 @@ export function timelineReducer(s: TimelineState, a: TimelineAction): TimelineSt
       return { ...s, playing: false };
     case 'replay':
       return { ...s, progress: 0, playing: true };
+    case 'restart':
+      return { ...s, stepIndex: 0, progress: 0, playing: true };
     case 'next': {
       if (s.stepIndex >= s.stepCount - 1) return s;
       const stepIndex = s.stepIndex + 1;

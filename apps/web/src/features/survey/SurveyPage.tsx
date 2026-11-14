@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom';
 import type { StudentProfile, SurveySubmission } from '@gradika/shared';
 import { AppShell } from '../../components/AppShell';
 import { Button } from '../../components/Button';
+import { Mascot } from '../../components/Mascot';
 import { studentSurvey as survey } from '../../content';
 import { downloadFile } from '../../download';
 import { saveCopyToDocuments, writeBackup } from '../../offline/backup';
@@ -67,14 +68,14 @@ export function SurveyPage() {
 
   if (allowed === null)
     return (
-      <AppShell title="Angket" back="/">
+      <AppShell title="Angket" back="/" narrow>
         {null}
       </AppShell>
     );
 
   if (!allowed)
     return (
-      <AppShell title="Angket" back="/">
+      <AppShell title="Angket" back="/" narrow>
         <p className="rounded-card bg-lemon p-4 ring-1 ring-lemon-strong">
           Angket terbuka setelah kamu mengumpulkan Tes Akhir.
         </p>
@@ -89,8 +90,11 @@ export function SurveyPage() {
         JSON.stringify(surveyFile(state, profile), null, 2),
       );
     return (
-      <AppShell title="Angket" back="/">
+      <AppShell title="Angket" back="/" narrow>
         <section className="rounded-card bg-mint p-5 text-center ring-1 ring-mint-strong">
+          <div className="flex justify-center">
+            <Mascot mood="semangat" size={88} />
+          </div>
           <p className="text-h1">Terima kasih ✓</p>
           <p className="mt-2">Pendapatmu membantu membuat GRADIKA lebih baik.</p>
         </section>
@@ -108,7 +112,7 @@ export function SurveyPage() {
   // Pembuka
   if (!state)
     return (
-      <AppShell title="Angket" back="/">
+      <AppShell title="Angket" back="/" narrow>
         <section className="space-y-2 rounded-card bg-lemon p-4 ring-1 ring-lemon-strong">
           <h2 className="text-h2">{survey.title}</h2>
           {survey.instructions.map((t, i) => (
@@ -141,7 +145,7 @@ export function SurveyPage() {
 
   if (done)
     return (
-      <AppShell title="Angket" back="/">
+      <AppShell title="Angket" back="/" narrow>
         <p className="rounded-card bg-surface p-4 ring-1 ring-mint-strong">
           Semua pernyataan sudah diisi. Kirim jawabanmu sekarang?
         </p>
@@ -174,7 +178,7 @@ export function SurveyPage() {
     sc.kind === 'likert' ? state.likert[sc.id] : (state.load[sc.id] as number | undefined);
 
   return (
-    <AppShell title={`Angket · ${state.index + 1} dari ${screens.length}`} back="/">
+    <AppShell title={`Angket · ${state.index + 1} dari ${screens.length}`} back="/" narrow>
       <div className="h-2 overflow-hidden rounded-full bg-grid" aria-hidden>
         <div
           className="h-full bg-primary"

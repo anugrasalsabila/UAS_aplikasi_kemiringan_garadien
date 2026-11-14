@@ -1,6 +1,7 @@
 // Layar masuk: (1) kata sandi dari guru, (2) data diri siswa — masing-masing sekali per perangkat.
 import { useEffect, useState, type ReactNode } from 'react';
 import { Button } from '../../components/Button';
+import { Mascot } from '../../components/Mascot';
 import { checkStudentPassword, checkTeacherPin } from '../../access';
 import { getSetting, logEvent, setSetting } from '../../offline/db';
 import { getProfile } from '../../offline/profile';
@@ -30,6 +31,9 @@ export function AccessGate({ children }: { children: ReactNode }) {
     return (
       <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-4 px-4 py-8">
         <div className="text-center">
+          <div className="flex justify-center">
+            <Mascot mood="senang" size={88} />
+          </div>
           <h1 className="text-h1 text-primary">Data diri</h1>
           <p className="text-muted">
             Isi sekali saja. Gurumu memakai data ini untuk mengenali jawabanmu.
@@ -42,7 +46,9 @@ export function AccessGate({ children }: { children: ReactNode }) {
   return (
     <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-5 px-4 py-8">
       <div className="text-center">
-        <img src="./favicon.svg" alt="" className="mx-auto h-20 w-20" />
+        <div className="flex justify-center">
+          <Mascot mood="hai" size={120} />
+        </div>
         <h1 className="mt-3 text-[2rem] font-bold tracking-wide text-primary">GRADIKA</h1>
         <p className="text-muted">Belajar Kemiringan Garis Langkah demi Langkah</p>
       </div>
@@ -95,6 +101,9 @@ export function TeacherGate({ children }: { children: ReactNode }) {
   if (ok) return <>{children}</>;
   return (
     <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-4 px-4">
+      <div className="flex justify-center">
+        <Mascot mood="senang" size={80} />
+      </div>
       <h1 className="text-center text-h1">Halaman Guru / Peneliti</h1>
       <form
         className="space-y-3 rounded-card bg-surface p-5 shadow-sm ring-1 ring-mint-strong"

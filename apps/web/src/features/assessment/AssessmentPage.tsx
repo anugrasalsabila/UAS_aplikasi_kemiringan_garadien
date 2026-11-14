@@ -11,6 +11,8 @@ import { AppShell } from '../../components/AppShell';
 import { Button } from '../../components/Button';
 import { ContextFigure } from '../../components/ContextFigure';
 import { LoadRating } from '../../components/LoadRating';
+import { Mascot } from '../../components/Mascot';
+import { TwoPane } from '../../components/TwoPane';
 import { assessments } from '../../content';
 import { downloadFile } from '../../download';
 import { saveCopyToDocuments, writeBackup } from '../../offline/backup';
@@ -76,14 +78,14 @@ export function AssessmentPage({ kind }: { kind: TestKind }) {
 
   if (view === 'loading')
     return (
-      <AppShell title={title} back="/">
+      <AppShell title={title} back="/" narrow>
         {null}
       </AppShell>
     );
 
   if (view === 'code')
     return (
-      <AppShell title={title} back="/">
+      <AppShell title={title} back="/" narrow>
         <p>Sebelum mulai, lengkapi data dirimu.</p>
         <StudentProfileForm
           submitLabel="Simpan & lanjut"
@@ -97,7 +99,7 @@ export function AssessmentPage({ kind }: { kind: TestKind }) {
 
   if (view === 'intro')
     return (
-      <AppShell title={title} back="/">
+      <AppShell title={title} back="/" narrow>
         <section className="rounded-card bg-lemon p-4 ring-1 ring-lemon-strong">
           <h2 className="text-h2">{test.title}</h2>
           <p className="mt-1 text-small">
@@ -132,8 +134,11 @@ export function AssessmentPage({ kind }: { kind: TestKind }) {
         JSON.stringify(submissionFile(rec, profile), null, 2),
       );
     return (
-      <AppShell title={title} back="/">
+      <AppShell title={title} back="/" narrow>
         <section className="rounded-card bg-mint p-5 text-center ring-1 ring-mint-strong">
+          <div className="flex justify-center">
+            <Mascot mood="semangat" size={88} />
+          </div>
           <p className="text-h1">Jawabanmu sudah dikumpulkan ✓</p>
           <p className="mt-2">Terima kasih sudah mengerjakan dengan sungguh-sungguh.</p>
         </section>
@@ -172,7 +177,7 @@ export function AssessmentPage({ kind }: { kind: TestKind }) {
     const filled = (id: string) => (rec.answers[id] ?? '').trim() !== '';
     const empty = allParts(kind).filter((p) => !filled(p.id)).length;
     return (
-      <AppShell title={`${title} · Periksa ulang`} back="/">
+      <AppShell title={`${title} · Periksa ulang`} back="/" narrow>
         <ol className="space-y-2">
           {test.items.map((it, i) => {
             const parts = it.rubric.flatMap((r) => r.parts);
@@ -257,7 +262,7 @@ export function AssessmentPage({ kind }: { kind: TestKind }) {
 
   if (view === 'rate')
     return (
-      <AppShell title={`${title} · Soal ${index + 1} dari ${test.items.length}`} back="/">
+      <AppShell title={`${title} · Soal ${index + 1} dari ${test.items.length}`} back="/" narrow>
         <LoadRating
           onRate={async (n) => {
             const r = { ...rec, loadRatings: { ...rec.loadRatings, [item.id]: n } };
@@ -274,42 +279,52 @@ export function AssessmentPage({ kind }: { kind: TestKind }) {
     save({ ...rec, answers: { ...rec.answers, [id]: v } });
   return (
     <AppShell title={`${title} · Soal ${index + 1} dari ${test.items.length}`} back="/">
-      <h2 className="text-h2">{item.title}</h2>
-      {item.figure && <ContextFigure figure={item.figure} />}
-      <section className="space-y-2 rounded-card bg-surface p-4 shadow-sm ring-1 ring-mint-strong">
-        {item.stem.map((p, i) => (
-          <p key={i}>{p}</p>
-        ))}
-        <p className="font-bold">{item.question}</p>
-      </section>
-      <p className="text-small text-muted">Jawaban tersimpan otomatis.</p>
-      {item.rubric
-        .flatMap((r) => r.parts)
-        .map((p) => (
-          <PartInput
-            key={p.id}
-            part={p}
-            value={rec.answers[p.id] ?? ''}
-            onChange={(v) => setAnswer(p.id, v)}
-          />
-        ))}
-      <div className="grid grid-cols-2 gap-2">
-        <Button
-          variant="secondary"
-          disabled={index === 0}
-          onClick={() => save({ ...rec, currentIndex: index - 1 })}
-        >
-          ← Sebelumnya
-        </Button>
-        <Button
-          onClick={() =>
-            // Rating beban sekali per soal (Paas), sebelum pindah soal.
-            rec.loadRatings[item.id] ? goNextAfterRating(rec) : setView('rate')
-          }
-        >
-          {index + 1 >= test.items.length ? 'Periksa ulang →' : 'Berikutnya →'}
-        </Button>
-      </div>
+      <TwoPane
+        left={
+          <>
+            <h2 className="text-h2">{item.title}</h2>
+            {item.figure && <ContextFigure figure={item.figure} />}
+            <section className="space-y-2 rounded-card bg-surface p-4 shadow-sm ring-1 ring-mint-strong">
+              {item.stem.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+              <p className="font-bold">{item.question}</p>
+            </section>
+          </>
+        }
+        right={
+          <>
+            <p className="text-small text-muted">Jawaban tersimpan otomatis.</p>
+            {item.rubric
+              .flatMap((r) => r.parts)
+              .map((p) => (
+                <PartInput
+                  key={p.id}
+                  part={p}
+                  value={rec.answers[p.id] ?? ''}
+                  onChange={(v) => setAnswer(p.id, v)}
+                />
+              ))}
+            <div className="grid grid-cols-2 gap-2">
+              <Button
+                variant="secondary"
+                disabled={index === 0}
+                onClick={() => save({ ...rec, currentIndex: index - 1 })}
+              >
+                ← Sebelumnya
+              </Button>
+              <Button
+                onClick={() =>
+                  // Rating beban sekali per soal (Paas), sebelum pindah soal.
+                  rec.loadRatings[item.id] ? goNextAfterRating(rec) : setView('rate')
+                }
+              >
+                {index + 1 >= test.items.length ? 'Periksa ulang →' : 'Berikutnya →'}
+              </Button>
+            </div>
+          </>
+        }
+      />
     </AppShell>
   );
 }

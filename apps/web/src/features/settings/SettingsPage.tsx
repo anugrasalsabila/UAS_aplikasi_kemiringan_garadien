@@ -52,7 +52,7 @@ export function SettingsPage() {
   };
 
   return (
-    <AppShell title="Pengaturan" back="/">
+    <AppShell title="Pengaturan" back="/" narrow>
       <section className="space-y-2">
         <h2 className="text-h2">Data diri</h2>
         {profile && !editing ? (

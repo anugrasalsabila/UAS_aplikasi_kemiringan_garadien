@@ -115,7 +115,7 @@ Setelah memakai aplikasi, siswa mampu:
 | **Penanda** (*signaling*) | Δx selalu biru, Δy selalu oranye. Titik 1 dan titik 2 dibedakan dengan bentuk (● dan ■) dan indeks. | TW-3, TW-5 |
 | **Worked example → fading → mandiri** | Contoh lengkap → 1 langkah kosong → 2 langkah kosong → soal mandiri. | TW-7 |
 | **Umpan balik letak kesalahan** | Jawaban salah dicocokkan dengan miskonsepsi; aplikasi menyorot **langkah yang keliru** dan memberi langkah perbaikan. | TW-7 |
-| **Koherensi** | Tanpa musik, maskot, atau animasi hiasan. Animasi hanya untuk menunjukkan arah/perubahan. | TW-4 |
+| **Koherensi (dengan pengecualian terbatas)** | Tanpa musik atau animasi hiasan. Animasi hanya untuk menunjukkan arah/perubahan. Maskot **Gradi** & hiasan pastel diam **hanya** di layar non-belajar (masuk, peta belajar, layar selesai, skor) — keputusan pemilik proyek 14 Nov 2026 agar aplikasi tidak terasa sepi. | TW-4 |
 | **Pra-pelatihan** | M0 menyegarkan koordinat & pengurangan bilangan negatif. | A-2 |
 | **Expertise reversal** | Bimbingan dikurangi bila siswa lancar, ditambah bila kesulitan (§6.5). | TW-7 |
 | **Self-explanation** | Pertanyaan pilihan singkat "Mengapa…?" setelah contoh, untuk melatih *menjelaskan* gradien. | TW-2 |

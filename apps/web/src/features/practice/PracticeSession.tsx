@@ -9,6 +9,8 @@ import { ErrorLocator } from '../../components/ErrorLocator';
 import { HintLadder } from '../../components/HintLadder';
 import { LoadRating } from '../../components/LoadRating';
 import { SignSorter } from '../../components/SignSorter';
+import { TwoPane } from '../../components/TwoPane';
+import { Mascot } from '../../components/Mascot';
 import { getMisconception } from '../../content';
 import { DEFAULT_CFG, nextStage, type ConceptState } from '../../engine/adaptive';
 import {
@@ -264,8 +266,11 @@ export function PracticeSession({
 
   if (phase === 'done') {
     return (
-      <AppShell title={`${moduleId} · Selesai`} back="/">
+      <AppShell title={`${moduleId} · Selesai`} back="/" narrow>
         <section className="rounded-card bg-lemon p-5 text-center ring-1 ring-lemon-strong">
+          <div className="flex justify-center">
+            <Mascot mood="semangat" size={88} />
+          </div>
           <p className="text-h1">Latihan selesai ✓</p>
           <p className="mt-3 text-small text-muted">Skor akhirmu</p>
           <p className="text-[2.5rem] font-bold leading-none text-primary">
@@ -292,81 +297,93 @@ export function PracticeSession({
 
   return (
     <AppShell title={title} back="/">
-      <p className="text-body font-bold">{item.stem}</p>
+      <TwoPane
+        left={
+          <>
+            <p className="text-body font-bold">{item.stem}</p>
 
-      <AnswerPanel
-        item={item}
-        answer={answer}
-        setAnswer={setAnswer}
-        disabled={!answering}
-        result={phase === 'rate' ? null : result}
-        showSolution={showSolution}
-        reveal={phase === 'feedback' && (correct || outOfAttempts)}
+            <AnswerPanel
+              item={item}
+              answer={answer}
+              setAnswer={setAnswer}
+              disabled={!answering}
+              result={phase === 'rate' ? null : result}
+              showSolution={showSolution}
+              reveal={phase === 'feedback' && (correct || outOfAttempts)}
+            />
+          </>
+        }
+        right={
+          <>
+            {answering && (
+              <>
+                {invalid && (
+                  <p className="rounded-btn bg-lemon px-3 py-2 text-small" role="alert">
+                    {invalidMessage[item.format] ?? 'Lengkapi jawabanmu dulu.'}
+                  </p>
+                )}
+                <HintLadder
+                  hints={item.hints}
+                  opened={hintsOpened}
+                  onOpen={() => {
+                    logEvent('hint_opened', { itemId: item.id, level: hintsOpened + 1 });
+                    setHintsOpened((h) => h + 1);
+                  }}
+                />
+                <Button onClick={check} disabled={!canSubmit(item, answer)}>
+                  Periksa
+                </Button>
+              </>
+            )}
+
+            {phase === 'rate' && <LoadRating onRate={rate} />}
+
+            {phase === 'feedback' && correct && (
+              <>
+                <section
+                  className="rounded-card bg-mint p-4 ring-1 ring-mint-strong"
+                  aria-live="polite"
+                >
+                  <p className="text-h2 text-success">✓ Benar!</p>
+                  <p className="mt-1">{correctReason(item)}</p>
+                </section>
+                <Button onClick={nextItem}>Soal berikutnya →</Button>
+              </>
+            )}
+
+            {phase === 'feedback' && !correct && !outOfAttempts && (
+              <>
+                <WrongFeedback item={item} answer={answer} result={result} />
+                <Button onClick={tryAgain}>Perbaiki jawaban</Button>
+              </>
+            )}
+
+            {showSolution && (
+              <>
+                <section className="rounded-card bg-lemon p-4 ring-1 ring-lemon-strong">
+                  <h2 className="text-h2">Mari lihat pembahasannya</h2>
+                  {item.solutionSteps && (
+                    <ol className="mt-2 space-y-1">
+                      {item.solutionSteps.map((s, i) => (
+                        <li key={i} className="rounded-btn bg-surface px-3 py-2 text-math">
+                          {s}
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+                  {(item.format === 'graph' || item.format === 'two_point') && (
+                    <p className="mt-2">
+                      Jawabannya m = <strong>{slopeText(item.answer)}</strong>.
+                    </p>
+                  )}
+                  <p className="mt-2">{correctReason(item)}</p>
+                </section>
+                <Button onClick={nextItem}>Lanjut ke soal berikutnya →</Button>
+              </>
+            )}
+          </>
+        }
       />
-
-      {answering && (
-        <>
-          {invalid && (
-            <p className="rounded-btn bg-lemon px-3 py-2 text-small" role="alert">
-              {invalidMessage[item.format] ?? 'Lengkapi jawabanmu dulu.'}
-            </p>
-          )}
-          <HintLadder
-            hints={item.hints}
-            opened={hintsOpened}
-            onOpen={() => {
-              logEvent('hint_opened', { itemId: item.id, level: hintsOpened + 1 });
-              setHintsOpened((h) => h + 1);
-            }}
-          />
-          <Button onClick={check} disabled={!canSubmit(item, answer)}>
-            Periksa
-          </Button>
-        </>
-      )}
-
-      {phase === 'rate' && <LoadRating onRate={rate} />}
-
-      {phase === 'feedback' && correct && (
-        <>
-          <section className="rounded-card bg-mint p-4 ring-1 ring-mint-strong" aria-live="polite">
-            <p className="text-h2 text-success">✓ Benar!</p>
-            <p className="mt-1">{correctReason(item)}</p>
-          </section>
-          <Button onClick={nextItem}>Soal berikutnya →</Button>
-        </>
-      )}
-
-      {phase === 'feedback' && !correct && !outOfAttempts && (
-        <>
-          <WrongFeedback item={item} answer={answer} result={result} />
-          <Button onClick={tryAgain}>Perbaiki jawaban</Button>
-        </>
-      )}
-
-      {showSolution && (
-        <>
-          <section className="rounded-card bg-lemon p-4 ring-1 ring-lemon-strong">
-            <h2 className="text-h2">Mari lihat pembahasannya</h2>
-            {item.solutionSteps && (
-              <ol className="mt-2 space-y-1">
-                {item.solutionSteps.map((s, i) => (
-                  <li key={i} className="rounded-btn bg-surface px-3 py-2 text-math">
-                    {s}
-                  </li>
-                ))}
-              </ol>
-            )}
-            {(item.format === 'graph' || item.format === 'two_point') && (
-              <p className="mt-2">
-                Jawabannya m = <strong>{slopeText(item.answer)}</strong>.
-              </p>
-            )}
-            <p className="mt-2">{correctReason(item)}</p>
-          </section>
-          <Button onClick={nextItem}>Lanjut ke soal berikutnya →</Button>
-        </>
-      )}
     </AppShell>
   );
 }

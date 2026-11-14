@@ -33,6 +33,8 @@ interface Props {
   ariaLabel?: string;
   /** Ketuk kisi untuk menaruh titik (lebih mudah daripada menyeret di layar kecil). */
   onPlaneTap?: (p: Point) => void;
+  /** Denyut lingkaran di sekitar titik (0..1) — animasi "perkenalan titik". */
+  pulse?: number;
 }
 
 const SIZE = 320;
@@ -54,6 +56,7 @@ export function CoordinatePlane({
   showPoints = true,
   ariaLabel,
   onPlaneTap,
+  pulse,
 }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
   const [dragging, setDragging] = useState<0 | 1 | null>(null);
@@ -265,6 +268,16 @@ export function CoordinatePlane({
                 }}
                 className={draggable ? 'cursor-grab outline-none' : ''}
               >
+                {pulse !== undefined && pulse < 1 && (
+                  <circle
+                    cx={cx}
+                    cy={cy}
+                    r={9 + pulse * 18}
+                    className="fill-none stroke-primary"
+                    strokeWidth={3}
+                    opacity={1 - pulse}
+                  />
+                )}
                 {/* Area sentuh 48 px */}
                 {draggable && <circle cx={cx} cy={cy} r={18} className="fill-transparent" />}
                 {i === 0 ? (

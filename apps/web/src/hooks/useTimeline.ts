@@ -35,9 +35,11 @@ export function useTimeline(stepIds: string[], durationMs = 1600) {
   const control = useCallback(
     (action: Exclude<TimelineAction, { type: 'tick' }>) => {
       const reduced = prefersReducedMotion();
-      // Mode kurangi gerak: langsung tampilkan frame akhir.
       dispatch(action);
-      if (reduced && action.type !== 'pause')
+      // Mode kurangi gerak: saat BERPINDAH langkah, langsung tampilkan frame akhir.
+      // Tetapi bila siswa sendiri menekan Putar/Ulangi, animasi tetap dijalankan
+      // (permintaan eksplisit siswa; dulu tombol terasa "tidak berfungsi").
+      if (reduced && (action.type === 'next' || action.type === 'goto'))
         dispatch({ type: 'tick', dt: durationMs, durationMs });
       logEvent('playback_control', {
         stepId: stepIds[state.stepIndex],

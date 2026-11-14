@@ -70,6 +70,21 @@ Aturan:
 - Sudut kartu 12 px, tombol 10 px.
 - Target sentuh ≥ 44 × 44 px; titik yang bisa digeser punya area sentuh 48 px.
 
+### 2.6 Maskot & hiasan (keputusan pemilik proyek, 14 Nov 2026)
+
+| Boleh | Tidak boleh |
+|---|---|
+| Maskot **Gradi** (segitiga siku-siku tersenyum, komponen `Mascot`) diam di layar masuk, data diri, peta belajar, layar selesai, skor, angket selesai | Maskot/hiasan di layar materi, latihan, atau soal tes |
+| Ikon emoji kecil per modul di peta belajar; bilah kemajuan ⭐ | Animasi hiasan, konfeti, suara |
+| Bentuk pastel diam di tepi latar (layar ≥ 768 px, di luar kolom isi) | Warna Δx/Δy pada maskot atau hiasan |
+
+Alasan: siswa ingin aplikasi tidak terasa sepi, tetapi prinsip koherensi (Mayer) tetap dijaga di layar tempat siswa berpikir.
+
+### 2.7 Tata letak layar lebar (komputer lab)
+
+- ≥ 768 px: kolom isi hingga 1100 px; layar belajar memakai **dua kolom** (`TwoPane`): gambar di kiri (menempel saat menggulir), teks/isian/tombol di kanan.
+- Formulir pendek (masuk, tes per soal rating, pengaturan, angket) tetap sempit seperti HP.
+
 ### 2.5 Gambar 3D (ilustrasi konteks)
 
 Keputusan pemilik proyek (13 Nov 2026): gambar soal memakai tampilan 3D, dengan batasan berikut agar tidak menyesatkan perhitungan gradien.

@@ -59,4 +59,8 @@ export async function saveProfile(p: StudentProfile): Promise<void> {
   await setSetting('researchCode', p.researchCode.trim().toUpperCase());
 }
 
-export const firstName = (p: StudentProfile | null) => p?.name.split(' ')[0] ?? '';
+/** Nama depan dengan huruf awal kapital: "INTAN ANUGRA" → "Intan". */
+export const firstName = (p: StudentProfile | null) => {
+  const w = p?.name.split(' ')[0] ?? '';
+  return w ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : '';
+};

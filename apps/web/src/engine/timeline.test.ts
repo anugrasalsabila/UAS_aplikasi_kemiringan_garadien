@@ -24,6 +24,16 @@ describe('timeline (TW-4: tidak ada maju otomatis)', () => {
     const s = r(tick(initTimeline(4), 900), { type: 'replay' });
     expect(s).toMatchObject({ progress: 0, playing: true, stepIndex: 0 });
   });
+  it('Ulangi (restart) kembali ke langkah 1 dan memutar animasi', () => {
+    let s = r(r(initTimeline(4), { type: 'next' }), { type: 'next' });
+    s = r(s, { type: 'restart' });
+    expect(s).toMatchObject({ stepIndex: 0, progress: 0, playing: true, maxReached: 2 });
+  });
+  it('Putar setelah animasi selesai memutar ulang langkah ini', () => {
+    const done = tick(initTimeline(2), 5000);
+    expect(done.playing).toBe(false);
+    expect(r(done, { type: 'play' })).toMatchObject({ progress: 0, playing: true });
+  });
   it('lanjut berhenti di langkah terakhir', () => {
     let s = initTimeline(2);
     s = r(s, { type: 'next' });

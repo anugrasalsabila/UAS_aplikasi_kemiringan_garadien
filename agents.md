@@ -21,6 +21,7 @@ Aturan ini berasal dari temuan wawancara dan prinsip pengelolaan beban kognitif.
 5. **Warna Δx = `--dx` (biru), Δy = `--dy` (oranye)** di grafik maupun rumus. Jangan memakai warna lain untuk keduanya, jangan memakai kedua warna untuk hal lain. Titik 1/Titik 2 dibedakan dengan bentuk (● ■) dan indeks, bukan warna baru.
 6. **Label menempel pada objek.** Jangan menambahkan legenda terpisah untuk grafik.
 7. **Animasi hanya untuk menunjukkan arah atau perubahan.** Tidak ada musik latar, animasi hiasan, konfeti, maskot, atau gambar yang tidak membantu memahami. Setiap animasi punya versi "kurangi gerak".
+   **Maskot "Gradi" & hiasan pastel** (keputusan pemilik proyek, 14 Nov 2026): gambar **diam**, tanpa suara, **hanya** di layar non-belajar (masuk, data diri, peta belajar, layar selesai, skor, angket selesai) dan di latar tepi layar lebar. **Tidak boleh** di layar materi, latihan, atau soal tes.
    **Gambar 3D** hanya untuk ilustrasi konteks (ramp, atap, tangga, tali) memakai `Object3D` — proyeksi miring dengan sisi depan tanpa distorsi agar naik : mendatar tetap benar. **Bidang koordinat dan grafik tetap 2D.**
 8. **Umpan balik salah menunjukkan letak kesalahan (TW-7):** sebut langkah yang keliru dan satu langkah perbaikan, bukan sekadar "Salah".
 9. **Tanpa tekanan waktu & perbandingan sosial**: tidak ada penghitung waktu mundur, papan peringkat, atau "temanmu sudah selesai".

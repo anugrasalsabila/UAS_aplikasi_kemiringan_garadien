@@ -22,7 +22,7 @@ export function PlaybackControls({
 }: Props) {
   const last = stepIndex >= stepCount - 1;
   return (
-    <div className="sticky bottom-0 -mx-4 border-t border-mint-strong bg-surface px-4 pb-4 pt-3">
+    <div className="sticky bottom-0 -mx-4 border-t border-mint-strong bg-surface px-4 pb-4 pt-3 md:mx-0 md:rounded-card md:border md:shadow-sm">
       <p className="mb-2 text-center text-small text-muted" aria-live="polite">
         Langkah {stepIndex + 1} dari {stepCount}
       </p>
@@ -30,7 +30,12 @@ export function PlaybackControls({
         <Button variant="secondary" onClick={onPlayPause} aria-label={playing ? 'Jeda' : 'Putar'}>
           {playing ? '⏸ Jeda' : '▶ Putar'}
         </Button>
-        <Button variant="secondary" onClick={onReplay}>
+        <Button
+          variant="secondary"
+          onClick={onReplay}
+          title="Mulai lagi dari langkah 1"
+          aria-label="Ulangi dari langkah 1"
+        >
           ↺ Ulangi
         </Button>
         <Button onClick={onNext}>{last ? 'Selesai ✓' : `${nextLabel} →`}</Button>
