@@ -1,0 +1,387 @@
+{
+  "id": "M5",
+  "title": "Gradien di Sekitar Kita",
+  "prerequisites": ["M4"],
+  "segments": [
+    {
+      "id": "M5-S1",
+      "concept": "literasi-gradien",
+      "title": "Tugas literasi",
+      "steps": [
+        {
+          "type": "literacy_task",
+          "id": "M5-LT1",
+          "title": "Papan untuk Gerobak",
+          "context": "occupational",
+          "literacyProcess": "reason",
+          "figure": {
+            "kind": "triangle",
+            "name": "papan",
+            "rise": 1,
+            "run": 3,
+            "riseLabel": "1 m",
+            "runLabel": "3 m",
+            "object": "wedge"
+          },
+          "story": [
+            "Pak Udin memuat gerobak ke bak truk.",
+            "Bak truk tingginya 1 m dari tanah.",
+            "Pak Udin kuat mendorong gerobak di papan dengan gradien paling besar 1/4.",
+            "Papan yang tersedia panjang mendatarnya 3 m dan dicat biru."
+          ],
+          "facts": [
+            {
+              "id": "tinggi",
+              "text": "Bak truk tinggi 1 m",
+              "relevant": true
+            },
+            {
+              "id": "batas",
+              "text": "Gradien paling besar 1/4",
+              "relevant": true
+            },
+            {
+              "id": "cat",
+              "text": "Papan dicat biru",
+              "relevant": false
+            },
+            {
+              "id": "papan",
+              "text": "Papan mendatar 3 m",
+              "relevant": true
+            }
+          ],
+          "formulate": {
+            "prompt": "Model mana yang tepat untuk gradien papan?",
+            "options": [
+              {
+                "text": "m = 3 / 1",
+                "correct": false,
+                "feedback": "Naik (tinggi bak) di atas, mendatar di bawah."
+              },
+              {
+                "text": "m = 1 / 4",
+                "correct": false,
+                "feedback": "1/4 adalah batasnya, bukan gradien papan. Pakai tinggi bak dan panjang papan."
+              },
+              {
+                "text": "m = 1 / 3",
+                "correct": true,
+                "feedback": "Naik 1 m untuk mendatar 3 m."
+              }
+            ]
+          },
+          "employ": {
+            "prompt": "Hitung gradien papan. Tulis sebagai pecahan.",
+            "answer": "1/3",
+            "feedback": "Cek: tinggi 1 m dibagi panjang mendatar 3 m.",
+            "hint": "Naik 1 untuk setiap mendatar 3."
+          },
+          "interpret": {
+            "prompt": "Apakah papan ini bisa dipakai Pak Udin?",
+            "options": [
+              {
+                "text": "Bisa, karena 1/3 lebih kecil dari 1/4.",
+                "correct": false,
+                "feedback": "Bandingkan: 1/3 ≈ 0,33 dan 1/4 = 0,25. Mana yang lebih besar?"
+              },
+              {
+                "text": "Tidak bisa, karena 1/3 lebih besar dari 1/4.",
+                "correct": true,
+                "feedback": "Papan terlalu curam. Papan perlu mendatar minimal 4 m."
+              },
+              {
+                "text": "Bisa, karena papannya sudah 3 m.",
+                "correct": false,
+                "feedback": "Panjang saja tidak cukup. Bandingkan gradiennya dengan 1/4."
+              }
+            ]
+          }
+        },
+        {
+          "type": "literacy_task",
+          "id": "M5-LT2",
+          "title": "Ongkos Kirim Paket",
+          "context": "personal",
+          "literacyProcess": "formulate",
+          "figure": {
+            "kind": "two_points",
+            "xLabel": "berat (kg)",
+            "yLabel": "ongkos (Rp)",
+            "p1": [2, 18000],
+            "p2": [5, 30000],
+            "p1Label": "2 kg: Rp18.000",
+            "p2Label": "5 kg: Rp30.000"
+          },
+          "story": [
+            "Dina mengirim paket lewat jasa ekspedisi.",
+            "Paket 2 kg ongkosnya Rp18.000.",
+            "Paket 5 kg ongkosnya Rp30.000.",
+            "Ongkos bertambah sama besar untuk setiap 1 kg.",
+            "Dina ingin mengirim paket 8 kg."
+          ],
+          "facts": [
+            {
+              "id": "dua",
+              "text": "2 kg → Rp18.000",
+              "relevant": true
+            },
+            {
+              "id": "lima",
+              "text": "5 kg → Rp30.000",
+              "relevant": true
+            },
+            {
+              "id": "ekspedisi",
+              "text": "Lewat jasa ekspedisi",
+              "relevant": false
+            },
+            {
+              "id": "delapan",
+              "text": "Paket berikutnya 8 kg",
+              "relevant": true
+            }
+          ],
+          "formulate": {
+            "prompt": "Model mana yang menghitung tambahan ongkos untuk setiap 1 kg?",
+            "options": [
+              {
+                "text": "m = 30.000 / 5",
+                "correct": false,
+                "feedback": "Itu ongkos rata-rata, bukan tambahan per kg. Pakai dua titik."
+              },
+              {
+                "text": "m = (5 − 2) / (30.000 − 18.000)",
+                "correct": false,
+                "feedback": "Ongkos (y) di atas, berat (x) di bawah."
+              },
+              {
+                "text": "m = (30.000 − 18.000) / (5 − 2)",
+                "correct": true,
+                "feedback": "Perubahan ongkos dibagi perubahan berat."
+              },
+              {
+                "text": "m = (30.000 − 18.000) / (2 − 5)",
+                "correct": false,
+                "feedback": "Cek urutannya: titik yang di depan di atas, di depan juga di bawah."
+              }
+            ]
+          },
+          "employ": {
+            "prompt": "Hitung tambahan ongkos untuk setiap 1 kg.",
+            "answer": "4000",
+            "unit": "rupiah per kg",
+            "feedback": "Cek: 30.000 − 18.000 = 12.000. Lalu bagi dengan 5 − 2 = 3.",
+            "hint": "12.000 / 3 = ?"
+          },
+          "interpret": {
+            "prompt": "Berapa ongkos mengirim paket 8 kg?",
+            "options": [
+              {
+                "text": "Rp32.000",
+                "correct": false,
+                "feedback": "Itu 8 × Rp4.000. Ongkos awal belum dihitung. Mulai dari ongkos 5 kg."
+              },
+              {
+                "text": "Rp34.000",
+                "correct": false,
+                "feedback": "Dari 5 kg ke 8 kg ada 3 kg, bukan 1 kg."
+              },
+              {
+                "text": "Rp42.000",
+                "correct": true,
+                "feedback": "Rp30.000 + 3 × Rp4.000 = Rp42.000."
+              },
+              {
+                "text": "Rp48.000",
+                "correct": false,
+                "feedback": "Itu Rp18.000 + Rp30.000. Tambahkan Rp4.000 untuk setiap kg."
+              }
+            ]
+          }
+        },
+        {
+          "type": "literacy_task",
+          "id": "M5-LT3",
+          "title": "Rangka Atap Rumah",
+          "context": "occupational",
+          "literacyProcess": "interpret",
+          "figure": {
+            "kind": "triangle",
+            "name": "atap",
+            "rise": 1.5,
+            "run": 3,
+            "riseLabel": "1,5 m",
+            "runLabel": "3 m",
+            "object": "roof"
+          },
+          "story": [
+            "Pak Darto memasang rangka atap rumah.",
+            "Puncak atap 1,5 m lebih tinggi dari dinding.",
+            "Jarak mendatar dari tepi dinding ke tengah 3 m.",
+            "Panjang rumah 8 m. Gentengnya berwarna merah."
+          ],
+          "facts": [
+            {
+              "id": "tinggi",
+              "text": "Puncak 1,5 m lebih tinggi",
+              "relevant": true
+            },
+            {
+              "id": "panjang",
+              "text": "Panjang rumah 8 m",
+              "relevant": false
+            },
+            {
+              "id": "jarak",
+              "text": "Jarak mendatar 3 m",
+              "relevant": true
+            },
+            {
+              "id": "warna",
+              "text": "Genteng merah",
+              "relevant": false
+            }
+          ],
+          "formulate": {
+            "prompt": "Model mana yang tepat untuk gradien sisi atap?",
+            "options": [
+              {
+                "text": "m = 1,5 / 3",
+                "correct": true,
+                "feedback": "Naik 1,5 m untuk mendatar 3 m."
+              },
+              {
+                "text": "m = 3 / 1,5",
+                "correct": false,
+                "feedback": "Naik di atas, mendatar di bawah."
+              },
+              {
+                "text": "m = 1,5 / 8",
+                "correct": false,
+                "feedback": "Panjang rumah tidak dipakai. Pakai jarak dari tepi ke tengah."
+              }
+            ]
+          },
+          "employ": {
+            "prompt": "Hitung gradien sisi atap. Tulis sebagai pecahan.",
+            "answer": "1/2",
+            "feedback": "Cek: 1,5 / 3 = 15 / 30. Lalu sederhanakan.",
+            "hint": "Kalikan atas dan bawah dengan 10: 1,5 / 3 = 15 / 30."
+          },
+          "interpret": {
+            "prompt": "Apa arti gradien 1/2 untuk atap ini?",
+            "options": [
+              {
+                "text": "Atap naik 2 m untuk setiap 1 m mendatar.",
+                "correct": false,
+                "feedback": "Itu gradien 2. Ingat: atas = naik, bawah = mendatar."
+              },
+              {
+                "text": "Tinggi atap 1/2 m.",
+                "correct": false,
+                "feedback": "Gradien bukan tinggi. Gradien membandingkan naik dengan mendatar."
+              },
+              {
+                "text": "Atap naik 1 m untuk setiap 2 m mendatar.",
+                "correct": true,
+                "feedback": "Gradien = naik untuk setiap maju satu langkah."
+              }
+            ]
+          }
+        },
+        {
+          "type": "literacy_task",
+          "id": "M5-LT4",
+          "title": "Tangga Rumah Sinta",
+          "context": "personal",
+          "literacyProcess": "employ",
+          "figure": {
+            "kind": "triangle",
+            "name": "tangga",
+            "rise": 18,
+            "run": 27,
+            "riseLabel": "18 cm",
+            "runLabel": "27 cm",
+            "object": "stairs",
+            "oneStep": true
+          },
+          "story": [
+            "Tangga di rumah Sinta punya 12 anak tangga.",
+            "Tinggi setiap anak tangga 18 cm.",
+            "Lebar injakannya 27 cm.",
+            "Tangganya dicat cokelat."
+          ],
+          "facts": [
+            {
+              "id": "jumlah",
+              "text": "Ada 12 anak tangga",
+              "relevant": false
+            },
+            {
+              "id": "tinggi",
+              "text": "Tinggi anak tangga 18 cm",
+              "relevant": true
+            },
+            {
+              "id": "injakan",
+              "text": "Lebar injakan 27 cm",
+              "relevant": true
+            },
+            {
+              "id": "cat",
+              "text": "Dicat cokelat",
+              "relevant": false
+            }
+          ],
+          "formulate": {
+            "prompt": "Model mana yang tepat untuk gradien tangga?",
+            "options": [
+              {
+                "text": "m = 27 / 18",
+                "correct": false,
+                "feedback": "Naik (tinggi) di atas, injakan (mendatar) di bawah."
+              },
+              {
+                "text": "m = 18 / 27",
+                "correct": true,
+                "feedback": "Satu anak tangga sudah cukup untuk menentukan gradien."
+              },
+              {
+                "text": "m = (12 × 18) / 27",
+                "correct": false,
+                "feedback": "Banyak anak tangga tidak dipakai. Cukup satu anak tangga."
+              }
+            ]
+          },
+          "employ": {
+            "prompt": "Hitung gradien tangga. Tulis sebagai pecahan paling sederhana.",
+            "answer": "2/3",
+            "feedback": "Cek: 18 / 27. Bagi atas dan bawah dengan 9.",
+            "hint": "18 = 2 × 9 dan 27 = 3 × 9."
+          },
+          "interpret": {
+            "prompt": "Sinta ingin tangga yang lebih landai. Ukuran mana yang sebaiknya dipilih?",
+            "options": [
+              {
+                "text": "Tinggi 20 cm, injakan 25 cm",
+                "correct": false,
+                "feedback": "20/25 = 4/5. Lebih besar dari 2/3, jadi lebih curam."
+              },
+              {
+                "text": "Tinggi 15 cm, injakan 30 cm",
+                "correct": true,
+                "feedback": "15/30 = 1/2. Lebih kecil dari 2/3, jadi lebih landai."
+              },
+              {
+                "text": "Tinggi 18 cm, injakan 24 cm",
+                "correct": false,
+                "feedback": "18/24 = 3/4. Lebih besar dari 2/3, jadi lebih curam."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

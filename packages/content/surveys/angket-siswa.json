@@ -1,0 +1,97 @@
+{
+  "id": "angket-siswa",
+  "title": "Angket Siswa",
+  "instructions": [
+    "Tidak ada jawaban benar atau salah.",
+    "Pilih yang paling sesuai dengan pengalamanmu memakai GRADIKA.",
+    "Jawabanmu tidak memengaruhi nilaimu."
+  ],
+  "likert": {
+    "labels": ["Sangat tidak setuju", "Tidak setuju", "Setuju", "Sangat setuju"],
+    "aspects": [
+      {
+        "id": "kemudahan",
+        "label": "Kemudahan penggunaan",
+        "items": [
+          { "id": "K1", "text": "Aplikasi GRADIKA mudah dipakai." },
+          {
+            "id": "K2",
+            "text": "Tombol Jeda, Ulangi, dan Lanjut membantuku belajar sesuai kecepatanku."
+          },
+          { "id": "K3", "text": "Aku tahu harus mengetuk apa di setiap layar." }
+        ]
+      },
+      {
+        "id": "tampilan",
+        "label": "Tampilan",
+        "items": [
+          { "id": "T1", "text": "Tulisan di aplikasi mudah dibaca." },
+          { "id": "T2", "text": "Gambar dan grafik membantuku memahami gradien." },
+          {
+            "id": "T3",
+            "text": "Warna biru (Δx) dan oranye (Δy) membantuku membedakan maju dan naik."
+          }
+        ]
+      },
+      {
+        "id": "materi",
+        "label": "Materi",
+        "items": [
+          { "id": "M1", "text": "Penjelasan di aplikasi singkat dan jelas." },
+          { "id": "M2", "text": "Contoh langkah demi langkah membantuku mengerjakan soal." },
+          { "id": "M3", "text": "Soal cerita di aplikasi dekat dengan kehidupanku." }
+        ]
+      },
+      {
+        "id": "manfaat",
+        "label": "Manfaat",
+        "items": [
+          { "id": "B1", "text": "Umpan balik membuatku tahu letak kesalahanku." },
+          { "id": "B2", "text": "Setelah memakai aplikasi, aku lebih paham arti gradien." },
+          { "id": "B3", "text": "Aku ingin belajar materi lain dengan aplikasi seperti ini." }
+        ]
+      }
+    ]
+  },
+  "load": {
+    "source": "Diadaptasi dari Leppink dkk. (2013), skala 0–10.",
+    "minLabel": "Sama sekali tidak",
+    "maxLabel": "Sangat sekali",
+    "items": [
+      { "id": "IL1", "type": "IL", "text": "Materi gradien di aplikasi ini sangat rumit." },
+      { "id": "IL2", "type": "IL", "text": "Rumus gradien yang dipelajari sangat rumit." },
+      { "id": "IL3", "type": "IL", "text": "Konsep-konsep di aplikasi ini sangat rumit." },
+      {
+        "id": "EL1",
+        "type": "EL",
+        "text": "Petunjuk dan penjelasan di aplikasi sangat tidak jelas."
+      },
+      { "id": "EL2", "type": "EL", "text": "Bahasa di aplikasi sangat sulit dipahami." },
+      {
+        "id": "EL3",
+        "type": "EL",
+        "text": "Cara penyajian materi di aplikasi sangat tidak membantu belajar."
+      },
+      {
+        "id": "GL1",
+        "type": "GL",
+        "text": "Aplikasi ini sangat menambah pemahamanku tentang gradien."
+      },
+      {
+        "id": "GL2",
+        "type": "GL",
+        "text": "Aplikasi ini sangat menambah pemahamanku tentang rumus gradien."
+      },
+      {
+        "id": "GL3",
+        "type": "GL",
+        "text": "Aplikasi ini sangat menambah pemahamanku tentang konsep yang dipelajari."
+      },
+      {
+        "id": "GL4",
+        "type": "GL",
+        "text": "Aplikasi ini sangat menambah pemahamanku tentang arti Δx, Δy, dan gradien."
+      }
+    ]
+  }
+}

@@ -1,0 +1,445 @@
+{
+  "kind": "pretest",
+  "title": "Tes Awal Literasi Matematis",
+  "instructions": [
+    "Ada 4 soal. Setiap soal berisi beberapa langkah.",
+    "Isi setiap langkah. Boleh memakai kertas coretan.",
+    "Tidak ada batas waktu. Kerjakan dengan tenang.",
+    "Setelah setiap soal, nilai seberapa berat kamu berpikir.",
+    "Skor dan pembahasan tes ini muncul setelah kamu menyelesaikan Tes Akhir."
+  ],
+  "items": [
+    {
+      "id": "PRE-1",
+      "literacyProcess": "reason",
+      "indicator": "Mathematical Reasoning",
+      "title": "Memilih Rancangan Ramp",
+      "figure": {
+        "kind": "triangle",
+        "object": "wedge",
+        "name": "ramp",
+        "rise": 0.6,
+        "run": 7.2,
+        "riseLabel": "60 cm",
+        "runLabel": "?"
+      },
+      "stem": [
+        "Teras sekolah tingginya 60 cm dari halaman. Sekolah ingin membuat ramp (bidang miring) untuk kursi roda dari halaman ke teras.",
+        "Menurut panduan yang dipakai sekolah, kemiringan (gradien) ramp paling besar 1/12. Halaman sekolah sempit, jadi ramp dibuat sependek mungkin.",
+        "Ada tiga rancangan panjang mendatar ramp: Rancangan A 6 m, Rancangan B 7,2 m, Rancangan C 9 m."
+      ],
+      "question": "Rancangan mana yang sebaiknya dipilih sekolah? Jelaskan alasan matematisnya.",
+      "rubric": [
+        {
+          "key": "Gradien = tinggi / panjang mendatar; syarat m ≤ 1/12 dan sependek mungkin; 60 cm = 0,6 m.",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "PRE-1.T1",
+              "prompt": "Langkah 1. Apa yang perlu dihitung untuk setiap rancangan?",
+              "kind": "choice",
+              "options": [
+                "Panjang ramp saja, lalu pilih yang paling pendek.",
+                "Gradien = tinggi ÷ panjang mendatar (60 cm = 0,6 m), lalu bandingkan dengan 1/12.",
+                "Tinggi × panjang mendatar."
+              ],
+              "correct": 1,
+              "explanation": "Kecuraman diukur dengan gradien = naik ÷ mendatar. Satuan disamakan dulu: 60 cm = 0,6 m."
+            }
+          ]
+        },
+        {
+          "key": "A: 0,6/6 = 1/10. B: 0,6/7,2 = 1/12.",
+          "maxScore": 2,
+          "parts": [
+            {
+              "id": "PRE-1.T2a",
+              "prompt": "Langkah 2a. Gradien Rancangan A = …",
+              "kind": "number",
+              "answer": "1/10",
+              "explanation": "0,6 ÷ 6 = 6/60 = 1/10."
+            },
+            {
+              "id": "PRE-1.T2b",
+              "prompt": "Langkah 2b. Gradien Rancangan B = …",
+              "kind": "number",
+              "answer": "1/12",
+              "explanation": "0,6 ÷ 7,2 = 6/72 = 1/12."
+            }
+          ]
+        },
+        {
+          "key": "A terlalu curam (1/10 > 1/12); B = 1/12 memenuhi; C = 1/15 memenuhi.",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "PRE-1.T3",
+              "prompt": "Langkah 3. Rancangan mana saja yang memenuhi batas 1/12?",
+              "kind": "choice",
+              "options": ["Hanya A", "A dan B", "B dan C", "Semua rancangan"],
+              "correct": 2,
+              "explanation": "A: 1/10 > 1/12 (terlalu curam). B: 1/12 (tepat di batas). C: 0,6 ÷ 9 = 1/15 < 1/12."
+            }
+          ]
+        },
+        {
+          "key": "Memilih Rancangan B.",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "PRE-1.T4",
+              "prompt": "Langkah 4. Rancangan mana yang sebaiknya dipilih?",
+              "kind": "choice",
+              "options": ["Rancangan A", "Rancangan B", "Rancangan C"],
+              "correct": 1,
+              "explanation": "B memenuhi batas dan lebih pendek daripada C."
+            }
+          ]
+        },
+        {
+          "key": "B memenuhi batas dan paling pendek di antara yang aman.",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "PRE-1.T5",
+              "prompt": "Langkah 5. Alasan yang paling tepat adalah …",
+              "kind": "choice",
+              "options": [
+                "B paling pendek dari semua rancangan.",
+                "B memenuhi batas 1/12 dan paling pendek di antara rancangan yang aman.",
+                "C paling landai, jadi pasti paling baik."
+              ],
+              "correct": 1,
+              "explanation": "A paling pendek tetapi terlalu curam. C aman tetapi 1,8 m lebih panjang, padahal halaman sempit."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PRE-2",
+      "literacyProcess": "formulate",
+      "indicator": "Formulating Situations Mathematically",
+      "title": "Ongkos Ojek Daring",
+      "stem": [
+        "Dina mencatat ongkos ojek daring yang ia pakai. Perjalanan sejauh 3 km ongkosnya Rp14.000. Perjalanan sejauh 7 km ongkosnya Rp26.000.",
+        "Ongkos bertambah dengan besar yang sama untuk setiap 1 km.",
+        "Besok Dina akan pergi sejauh 6 km. Uang Dina Rp20.000."
+      ],
+      "question": "Ubahlah situasi ini menjadi model gradien, lalu tentukan apakah uang Dina cukup.",
+      "rubric": [
+        {
+          "key": "Ditanya: cukupkah Rp20.000 untuk 6 km?",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "PRE-2.T1",
+              "prompt": "Langkah 1. Apa yang ditanyakan?",
+              "kind": "choice",
+              "options": [
+                "Ongkos perjalanan 3 km.",
+                "Apakah uang Rp20.000 cukup untuk perjalanan 6 km.",
+                "Jarak yang bisa ditempuh dengan Rp26.000."
+              ],
+              "correct": 1,
+              "explanation": "Yang ditanyakan: cukupkah Rp20.000 untuk perjalanan 6 km."
+            }
+          ]
+        },
+        {
+          "key": "x = jarak, y = ongkos: (3, 14.000) dan (7, 26.000).",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "PRE-2.T2",
+              "prompt": "Langkah 2. Jika x = jarak (km) dan y = ongkos (Rp), dua titiknya adalah …",
+              "kind": "choice",
+              "options": [
+                "(3, 14.000) dan (7, 26.000)",
+                "(14.000, 3) dan (26.000, 7)",
+                "(3, 7) dan (14.000, 26.000)"
+              ],
+              "correct": 0,
+              "explanation": "Titik ditulis (x, y) = (jarak, ongkos)."
+            }
+          ]
+        },
+        {
+          "key": "m = (y₂ − y₁)/(x₂ − x₁).",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "PRE-2.T3",
+              "prompt": "Langkah 3. Model gradien (tambahan ongkos per km) yang tepat:",
+              "kind": "choice",
+              "options": [
+                "m = (7 − 3) / (26.000 − 14.000)",
+                "m = (26.000 − 14.000) / (7 − 3)",
+                "m = 26.000 / 7"
+              ],
+              "correct": 1,
+              "explanation": "Perubahan ongkos (y) di atas, perubahan jarak (x) di bawah."
+            }
+          ]
+        },
+        {
+          "key": "m = 3.000 rupiah per km.",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "PRE-2.T4",
+              "prompt": "Langkah 4. m = …",
+              "kind": "number",
+              "answer": "3000",
+              "unit": "rupiah per km",
+              "explanation": "12.000 ÷ 4 = 3.000 rupiah per km."
+            }
+          ]
+        },
+        {
+          "key": "Ongkos 6 km = Rp23.000.",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "PRE-2.T5",
+              "prompt": "Langkah 5. Ongkos perjalanan 6 km = Rp …",
+              "kind": "number",
+              "answer": "23000",
+              "explanation": "14.000 + (6 − 3) × 3.000 = 23.000."
+            }
+          ]
+        },
+        {
+          "key": "Tidak cukup, kurang Rp3.000.",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "PRE-2.T6",
+              "prompt": "Langkah 6. Kesimpulannya …",
+              "kind": "choice",
+              "options": [
+                "Cukup, masih sisa Rp3.000.",
+                "Tidak cukup, kurang Rp3.000.",
+                "Tidak cukup, kurang Rp6.000."
+              ],
+              "correct": 1,
+              "explanation": "Rp20.000 < Rp23.000, jadi kurang Rp3.000."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PRE-3",
+      "literacyProcess": "employ",
+      "indicator": "Employing Mathematical Concepts, Facts, and Procedures",
+      "title": "Seluncuran di Taman",
+      "figure": {
+        "kind": "triangle",
+        "object": "slide",
+        "name": "seluncuran",
+        "rise": 3,
+        "run": 4,
+        "pointLabels": ["A", "B"]
+      },
+      "stem": [
+        "Lintasan seluncuran di taman digambar pada bidang koordinat dengan satuan meter. Sumbu x menunjukkan jarak mendatar dan sumbu y menunjukkan tinggi.",
+        "Puncak seluncuran berada di titik A(1, 4). Ujung bawahnya berada di titik B(5, 1)."
+      ],
+      "question": "Tentukan gradien lintasan seluncuran tersebut.",
+      "rubric": [
+        {
+          "key": "A(1, 4): x₁ = 1, y₁ = 4; B(5, 1): x₂ = 5, y₂ = 1.",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "PRE-3.T1",
+              "prompt": "Langkah 1. Pasangan koordinat yang tepat (A sebagai titik 1):",
+              "kind": "choice",
+              "options": [
+                "x₁ = 1, y₁ = 4, x₂ = 5, y₂ = 1",
+                "x₁ = 1, y₁ = 5, x₂ = 4, y₂ = 1",
+                "x₁ = 4, y₁ = 1, x₂ = 1, y₂ = 5"
+              ],
+              "correct": 0,
+              "explanation": "Titik ditulis (x, y): A(1, 4) → x₁ = 1, y₁ = 4. B(5, 1) → x₂ = 5, y₂ = 1."
+            }
+          ]
+        },
+        {
+          "key": "Δy = 1 − 4 = −3; Δx = 5 − 1 = 4.",
+          "maxScore": 2,
+          "parts": [
+            {
+              "id": "PRE-3.T2a",
+              "prompt": "Langkah 2a. Δy = y₂ − y₁ = …",
+              "kind": "number",
+              "answer": "-3",
+              "explanation": "1 − 4 = −3."
+            },
+            {
+              "id": "PRE-3.T2b",
+              "prompt": "Langkah 2b. Δx = x₂ − x₁ = …",
+              "kind": "number",
+              "answer": "4",
+              "explanation": "5 − 1 = 4."
+            }
+          ]
+        },
+        {
+          "key": "m = −3/4 (urutan B lebih dulu juga −3/4).",
+          "maxScore": 2,
+          "parts": [
+            {
+              "id": "PRE-3.T3a",
+              "prompt": "Langkah 3a. m = Δy ÷ Δx = …",
+              "kind": "number",
+              "answer": "-3/4",
+              "explanation": "−3 ÷ 4 = −3/4."
+            },
+            {
+              "id": "PRE-3.T3b",
+              "prompt": "Langkah 3b. Jika B dihitung lebih dulu: m = (y₁ − y₂) ÷ (x₁ − x₂) = …",
+              "kind": "number",
+              "answer": "-3/4",
+              "explanation": "(4 − 1) ÷ (1 − 5) = 3 ÷ (−4) = −3/4. Urutan bebas, asal sama di atas dan di bawah."
+            }
+          ]
+        },
+        {
+          "key": "Gradien −3/4: turun 3 m tiap 4 m mendatar.",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "PRE-3.T4",
+              "prompt": "Langkah 4. Arti gradien ini adalah …",
+              "kind": "choice",
+              "options": [
+                "Lintasan naik 3 m untuk setiap 4 m mendatar.",
+                "Lintasan turun 3 m untuk setiap 4 m mendatar.",
+                "Lintasan turun 4 m untuk setiap 3 m mendatar."
+              ],
+              "correct": 1,
+              "explanation": "Gradien negatif berarti turun dari kiri ke kanan: turun 3 untuk setiap maju 4."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PRE-4",
+      "literacyProcess": "interpret",
+      "indicator": "Interpreting, Applying, and Evaluating Mathematical Outcomes",
+      "title": "Sketsa Atap Rumah",
+      "figure": {
+        "kind": "triangle",
+        "object": "roof",
+        "name": "atap",
+        "rise": 2,
+        "run": 4,
+        "pointLabels": ["P", "Q"]
+      },
+      "stem": [
+        "Bimo menggambar sisi kiri atap rumah pada bidang koordinat (satuan meter). Tepi kiri atap berada di titik P(−4, 1) dan puncak atap berada di titik Q(0, 3).",
+        "Bimo menghitung: m = (3 − 1) / (−4 − 0) = 2 / (−4) = −1/2.",
+        "Bimo menyimpulkan: \"Gradiennya negatif, jadi sisi atap ini turun dari kiri ke kanan.\""
+      ],
+      "question": "Apakah kesimpulan Bimo benar? Tentukan gradien yang benar.",
+      "rubric": [
+        {
+          "key": "Urutan tidak konsisten (atas Q − P, bawah P − Q).",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "PRE-4.T1",
+              "prompt": "Langkah 1. Di mana kesalahan Bimo?",
+              "kind": "choice",
+              "options": [
+                "Urutan di atas (Q − P) dan di bawah (P − Q) berbeda.",
+                "Bimo salah membagi 2 dengan −4.",
+                "Bimo seharusnya tidak memakai bilangan negatif."
+              ],
+              "correct": 0,
+              "explanation": "Titik yang di depan di atas, harus di depan juga di bawah."
+            }
+          ]
+        },
+        {
+          "key": "Δy = 3 − 1 = 2.",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "PRE-4.T2",
+              "prompt": "Langkah 2. Δy = y_Q − y_P = …",
+              "kind": "number",
+              "answer": "2",
+              "explanation": "3 − 1 = 2."
+            }
+          ]
+        },
+        {
+          "key": "Δx = 0 − (−4) = 4.",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "PRE-4.T3",
+              "prompt": "Langkah 3. Δx = x_Q − x_P = …",
+              "kind": "number",
+              "answer": "4",
+              "explanation": "0 − (−4) = 0 + 4 = 4."
+            }
+          ]
+        },
+        {
+          "key": "m = 2/4 = 1/2.",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "PRE-4.T4",
+              "prompt": "Langkah 4. m = …",
+              "kind": "number",
+              "answer": "1/2",
+              "explanation": "2 ÷ 4 = 1/2."
+            }
+          ]
+        },
+        {
+          "key": "Dari P ke Q ke kanan dan naik → gradien positif.",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "PRE-4.T5",
+              "prompt": "Langkah 5. Bagaimana menilai kewajaran jawaban?",
+              "kind": "choice",
+              "options": [
+                "Dari P ke Q bergerak ke kanan dan naik, jadi gradien harus positif.",
+                "Gradien atap selalu negatif.",
+                "Gradien negatif karena x titik P negatif."
+              ],
+              "correct": 0,
+              "explanation": "Baca garis dari kiri ke kanan: naik berarti positif. Jadi −1/2 tidak masuk akal."
+            }
+          ]
+        },
+        {
+          "key": "Tidak setuju; gradien 1/2.",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "PRE-4.T6",
+              "prompt": "Langkah 6. Kesimpulanmu …",
+              "kind": "choice",
+              "options": [
+                "Setuju; gradiennya −1/2.",
+                "Tidak setuju; gradiennya 1/2 dan atap naik dari kiri ke kanan.",
+                "Tidak setuju; gradiennya 2."
+              ],
+              "correct": 1,
+              "explanation": "Gradien 1/2: atap naik 1 m untuk setiap 2 m mendatar."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

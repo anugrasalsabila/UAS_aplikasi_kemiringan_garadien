@@ -1,0 +1,193 @@
+{
+  "id": "M0",
+  "title": "Siap-siap",
+  "prerequisites": [],
+  "segments": [
+    {
+      "id": "M0-S1",
+      "concept": "membaca-titik",
+      "title": "Membaca titik",
+      "steps": [
+        {
+          "type": "worked_example",
+          "id": "M0-S1-WE1",
+          "points": { "p1": [0, 0], "p2": [3, 2] },
+          "labels": ["O", "P"],
+          "hideCoordinates": true,
+          "pointMode": true,
+          "lines": [
+            "Mulai dari titik O (0, 0).",
+            "Ke kanan 3 kotak. Jadi x = 3.",
+            "Ke atas 2 kotak. Jadi y = 2.",
+            "Titik P ditulis (3, 2). x dulu, baru y."
+          ],
+          "reveal": ["points", "dx", "dy", "all"]
+        }
+      ]
+    },
+    {
+      "id": "M0-S2",
+      "concept": "membaca-titik",
+      "title": "Kiri dan bawah itu negatif",
+      "steps": [
+        {
+          "type": "worked_example",
+          "id": "M0-S2-WE1",
+          "points": { "p1": [0, 0], "p2": [-4, -3] },
+          "labels": ["O", "Q"],
+          "hideCoordinates": true,
+          "pointMode": true,
+          "lines": [
+            "Mulai dari titik O (0, 0).",
+            "Ke kiri 4 kotak. Kiri berarti negatif: x = −4.",
+            "Ke bawah 3 kotak. Bawah berarti negatif: y = −3.",
+            "Titik Q ditulis (−4, −3)."
+          ],
+          "reveal": ["points", "dx", "dy", "all"]
+        },
+        {
+          "type": "practice",
+          "id": "M0-S2-P1",
+          "format": "drag_point",
+          "stem": "Letakkan titik P di (−3, 2).",
+          "target": [-3, 2],
+          "solutionSteps": [
+            "Mulai dari O.",
+            "x = −3 → ke kiri 3 kotak.",
+            "y = 2 → ke atas 2 kotak."
+          ],
+          "hints": [
+            "x dulu (kanan atau kiri), baru y (atas atau bawah).",
+            "Mulai dari O. Ke kiri 3 kotak dulu.",
+            "Contoh serupa: (−1, 4) → ke kiri 1, lalu ke atas 4."
+          ],
+          "misconceptions": ["swap-xy", "coordinate-sign"],
+          "literacyProcess": "employ"
+        },
+        {
+          "type": "practice",
+          "id": "M0-S2-P2",
+          "format": "drag_point",
+          "stem": "Letakkan titik P di (4, −1).",
+          "target": [4, -1],
+          "solutionSteps": [
+            "Mulai dari O.",
+            "x = 4 → ke kanan 4 kotak.",
+            "y = −1 → ke bawah 1 kotak."
+          ],
+          "hints": [
+            "x dulu (kanan atau kiri), baru y (atas atau bawah).",
+            "Mulai dari O. Ke kanan 4 kotak dulu.",
+            "Contoh serupa: (2, −3) → ke kanan 2, lalu ke bawah 3."
+          ],
+          "misconceptions": ["swap-xy", "coordinate-sign"],
+          "literacyProcess": "employ"
+        },
+        {
+          "type": "practice",
+          "id": "M0-S2-P3",
+          "format": "drag_point",
+          "stem": "Letakkan titik P di (−2, −5).",
+          "target": [-2, -5],
+          "solutionSteps": [
+            "Mulai dari O.",
+            "x = −2 → ke kiri 2 kotak.",
+            "y = −5 → ke bawah 5 kotak."
+          ],
+          "hints": [
+            "Kiri dan bawah itu negatif.",
+            "Mulai dari O. Ke kiri 2 kotak dulu.",
+            "Contoh serupa: (−3, −1) → ke kiri 3, lalu ke bawah 1."
+          ],
+          "misconceptions": ["swap-xy", "coordinate-sign"],
+          "literacyProcess": "employ"
+        }
+      ]
+    },
+    {
+      "id": "M0-S3",
+      "concept": "pengurangan-bilangan-bulat",
+      "title": "Mengurangi bilangan negatif",
+      "steps": [
+        {
+          "type": "number_line",
+          "id": "M0-S3-NL1",
+          "a": 2,
+          "b": -2,
+          "lines": [
+            "Mulai dari 2.",
+            "Mengurangi −2 sama dengan menambah 2. Melangkah ke kanan 2.",
+            "2 − (−2) = 2 + 2 = 4."
+          ]
+        },
+        {
+          "type": "number_line",
+          "id": "M0-S3-NL2",
+          "a": -3,
+          "b": 4,
+          "lines": ["Mulai dari −3.", "Mengurangi 4 berarti melangkah ke kiri 4.", "−3 − 4 = −7."]
+        },
+        {
+          "type": "practice",
+          "id": "M0-S3-P1",
+          "format": "integer",
+          "stem": "Hitung hasilnya.",
+          "operands": [3, -4],
+          "solutionSteps": ["Mengurangi −4 sama dengan menambah 4.", "3 − (−4) = 3 + 4 = 7."],
+          "hints": [
+            "Mengurangi bilangan negatif sama dengan menambah.",
+            "Ubah dulu: 3 − (−4) = 3 + 4.",
+            "Contoh serupa: 1 − (−2) = 1 + 2 = 3."
+          ],
+          "misconceptions": ["neg-subtraction"],
+          "literacyProcess": "employ"
+        },
+        {
+          "type": "practice",
+          "id": "M0-S3-P2",
+          "format": "integer",
+          "stem": "Hitung hasilnya.",
+          "operands": [-2, 3],
+          "solutionSteps": ["Mulai dari −2.", "Melangkah ke kiri 3.", "−2 − 3 = −5."],
+          "hints": [
+            "Mengurangi bilangan positif berarti melangkah ke kiri.",
+            "Mulai dari −2 di garis bilangan.",
+            "Contoh serupa: −1 − 2 = −3."
+          ],
+          "misconceptions": ["subtract-as-add"],
+          "literacyProcess": "employ"
+        },
+        {
+          "type": "practice",
+          "id": "M0-S3-P3",
+          "format": "integer",
+          "stem": "Hitung hasilnya.",
+          "operands": [-5, -1],
+          "solutionSteps": ["Mengurangi −1 sama dengan menambah 1.", "−5 − (−1) = −5 + 1 = −4."],
+          "hints": [
+            "Mengurangi bilangan negatif sama dengan menambah.",
+            "Ubah dulu: −5 − (−1) = −5 + 1.",
+            "Contoh serupa: −4 − (−2) = −4 + 2 = −2."
+          ],
+          "misconceptions": ["neg-subtraction"],
+          "literacyProcess": "employ"
+        },
+        {
+          "type": "practice",
+          "id": "M0-S3-P4",
+          "format": "integer",
+          "stem": "Hitung hasilnya.",
+          "operands": [-1, -6],
+          "solutionSteps": ["Mengurangi −6 sama dengan menambah 6.", "−1 − (−6) = −1 + 6 = 5."],
+          "hints": [
+            "Mengurangi bilangan negatif sama dengan menambah.",
+            "Ubah dulu: −1 − (−6) = −1 + 6.",
+            "Contoh serupa: −2 − (−5) = −2 + 5 = 3."
+          ],
+          "misconceptions": ["neg-subtraction"],
+          "literacyProcess": "employ"
+        }
+      ]
+    }
+  ]
+}

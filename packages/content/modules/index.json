@@ -1,0 +1,44 @@
+[
+  {
+    "id": "M0",
+    "title": "Siap-siap",
+    "summary": "Membaca titik dan mengurangi bilangan negatif.",
+    "findings": ["A-2"],
+    "available": true
+  },
+  {
+    "id": "M1",
+    "title": "Seberapa Miring?",
+    "summary": "Geser titik dan lihat naik serta majunya garis.",
+    "findings": ["TW-2", "TW-6"],
+    "available": true
+  },
+  {
+    "id": "M2",
+    "title": "Arah Garis dan Tanda Gradien",
+    "summary": "Baca garis dari kiri ke kanan.",
+    "findings": ["TW-3", "TW-4"],
+    "available": true
+  },
+  {
+    "id": "M3",
+    "title": "Gradien dari Grafik",
+    "summary": "Hitung kotak naik dan maju.",
+    "findings": ["TW-2", "TW-6"],
+    "available": true
+  },
+  {
+    "id": "M4",
+    "title": "Gradien dari Dua Titik",
+    "summary": "Titik yang di depan di atas, di depan juga di bawah.",
+    "findings": ["TW-5", "TW-7"],
+    "available": true
+  },
+  {
+    "id": "M5",
+    "title": "Gradien di Sekitar Kita",
+    "summary": "Ramp, ongkos kirim, atap, dan tangga.",
+    "findings": ["TP5", "TP6"],
+    "available": true
+  }
+]

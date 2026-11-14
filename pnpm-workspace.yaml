@@ -1,0 +1,7 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+# Paket yang boleh menjalankan skrip instalasi (esbuild dipakai oleh Vite & tsx).
+allowBuilds:
+  esbuild: true

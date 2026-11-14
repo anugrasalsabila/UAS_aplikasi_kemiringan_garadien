@@ -1,0 +1,183 @@
+{
+  "id": "M3",
+  "title": "Gradien dari Grafik",
+  "prerequisites": ["M2"],
+  "segments": [
+    {
+      "id": "M3-S1",
+      "concept": "gradien-grafik",
+      "title": "Hitung kotak: maju dan naik",
+      "steps": [
+        {
+          "type": "worked_example",
+          "id": "M3-S1-WE1",
+          "points": { "p1": [-2, -1], "p2": [1, 5] },
+          "hideCoordinates": true,
+          "lines": [
+            "Mulai dari titik ● di kiri.",
+            "Maju ke kanan 3 kotak. Δx = 3.",
+            "Naik 6 kotak. Δy = 6.",
+            "m = Δy / Δx = 6 / 3 = 2"
+          ],
+          "reveal": ["points", "dx", "dy", "all"]
+        }
+      ]
+    },
+    {
+      "id": "M3-S2",
+      "concept": "gradien-grafik",
+      "title": "Turun berarti Δy negatif",
+      "steps": [
+        {
+          "type": "worked_example",
+          "id": "M3-S2-WE1",
+          "points": { "p1": [-2, 2], "p2": [2, 0] },
+          "hideCoordinates": true,
+          "lines": [
+            "Mulai dari titik ● di kiri.",
+            "Maju ke kanan 4 kotak. Δx = 4.",
+            "Turun 2 kotak. Turun ditulis negatif: Δy = −2.",
+            "m = −2 / 4 = −1/2"
+          ],
+          "reveal": ["points", "dx", "dy", "all"]
+        },
+        {
+          "type": "faded_example",
+          "id": "M3-S2-FE1",
+          "points": { "p1": [-3, 3], "p2": [1, -3] },
+          "hideCoordinates": true,
+          "lines": [
+            "Maju ke kanan 4 kotak. Δx = 4.",
+            "Turun 6 kotak. Δy = {{blank}}",
+            "m = −6 / 4 = −3/2"
+          ],
+          "blanks": [{ "answer": "-6", "feedback": "Cek baris 2: garis turun, jadi Δy negatif." }]
+        },
+        {
+          "type": "faded_example",
+          "id": "M3-S2-FE2",
+          "points": { "p1": [-1, 4], "p2": [2, -2] },
+          "hideCoordinates": true,
+          "lines": [
+            "Maju ke kanan 3 kotak. Δx = 3.",
+            "Turun 6 kotak. Δy = {{blank}}",
+            "m = Δy / Δx = {{blank}}"
+          ],
+          "blanks": [
+            { "answer": "-6", "feedback": "Cek baris 2: garis turun, jadi Δy negatif." },
+            { "answer": "-2", "feedback": "Cek baris 3: bagi Δy dengan Δx. −6 / 3 = ?" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M3-S3",
+      "concept": "gradien-grafik",
+      "title": "Titik mana pun, gradiennya sama",
+      "steps": [
+        {
+          "type": "explore",
+          "id": "M3-S3-EX1",
+          "line": { "p1": [-4, -2], "p2": [2, 1] },
+          "text": "Geser titik ● dan ■ di sepanjang garis. Perhatikan nilai m."
+        }
+      ]
+    },
+    {
+      "id": "M3-S4",
+      "concept": "gradien-grafik",
+      "title": "Latihan membaca gradien dari grafik",
+      "steps": [
+        {
+          "type": "practice",
+          "id": "M3-S4-P1",
+          "format": "graph",
+          "stem": "Hitung kotak dari A ke B. Berapa gradien garis ini?",
+          "points": { "p1": [-3, -2], "p2": [1, 2] },
+          "labels": ["A", "B"],
+          "answer": { "num": 1, "den": 1 },
+          "solutionSteps": ["Δy = naik 4 kotak = 4", "Δx = maju 4 kotak = 4", "m = 4 / 4 = 1"],
+          "hints": [
+            "Gradien = naik untuk setiap maju satu langkah.",
+            "Mulai dari A. Hitung dulu berapa kotak maju ke kanan.",
+            "Contoh serupa: maju 2 kotak, naik 4 kotak → m = 4 / 2 = 2."
+          ],
+          "misconceptions": ["swap-dx-dy", "sign-direction"],
+          "literacyProcess": "employ"
+        },
+        {
+          "type": "practice",
+          "id": "M3-S4-P2",
+          "format": "graph",
+          "stem": "Hitung kotak dari A ke B. Berapa gradien garis ini?",
+          "points": { "p1": [-2, 3], "p2": [2, 1] },
+          "labels": ["A", "B"],
+          "answer": { "num": -1, "den": 2 },
+          "solutionSteps": [
+            "Δy = turun 2 kotak = −2",
+            "Δx = maju 4 kotak = 4",
+            "m = −2 / 4 = −1/2"
+          ],
+          "hints": [
+            "Baca garis dari kiri ke kanan. Turun berarti negatif.",
+            "Mulai dari A. Maju 4 kotak, lalu hitung turunnya.",
+            "Contoh serupa: maju 3 kotak, turun 6 kotak → m = −6 / 3 = −2."
+          ],
+          "misconceptions": ["swap-dx-dy", "sign-direction"],
+          "literacyProcess": "employ"
+        },
+        {
+          "type": "practice",
+          "id": "M3-S4-P3",
+          "format": "graph",
+          "stem": "Hitung kotak dari A ke B. Berapa gradien garis ini?",
+          "points": { "p1": [-4, -1], "p2": [2, 2] },
+          "labels": ["A", "B"],
+          "answer": { "num": 1, "den": 2 },
+          "solutionSteps": ["Δy = naik 3 kotak = 3", "Δx = maju 6 kotak = 6", "m = 3 / 6 = 1/2"],
+          "hints": [
+            "Gradien = naik untuk setiap maju satu langkah.",
+            "Mulai dari A. Hitung dulu berapa kotak maju ke kanan.",
+            "Contoh serupa: maju 4 kotak, naik 1 kotak → m = 1/4."
+          ],
+          "misconceptions": ["swap-dx-dy", "sign-direction"],
+          "literacyProcess": "employ"
+        },
+        {
+          "type": "practice",
+          "id": "M3-S4-P4",
+          "format": "graph",
+          "stem": "Hitung kotak dari A ke B. Berapa gradien garis ini?",
+          "points": { "p1": [-1, 3], "p2": [1, -3] },
+          "labels": ["A", "B"],
+          "answer": { "num": -3, "den": 1 },
+          "solutionSteps": ["Δy = turun 6 kotak = −6", "Δx = maju 2 kotak = 2", "m = −6 / 2 = −3"],
+          "hints": [
+            "Baca garis dari kiri ke kanan. Turun berarti negatif.",
+            "Mulai dari A. Maju 2 kotak, lalu hitung turunnya.",
+            "Contoh serupa: maju 1 kotak, turun 4 kotak → m = −4."
+          ],
+          "misconceptions": ["swap-dx-dy", "sign-direction"],
+          "literacyProcess": "employ"
+        },
+        {
+          "type": "practice",
+          "id": "M3-S4-P5",
+          "format": "graph",
+          "stem": "Hitung kotak dari A ke B. Berapa gradien garis ini?",
+          "points": { "p1": [-2, -4], "p2": [1, 5] },
+          "labels": ["A", "B"],
+          "answer": { "num": 3, "den": 1 },
+          "solutionSteps": ["Δy = naik 9 kotak = 9", "Δx = maju 3 kotak = 3", "m = 9 / 3 = 3"],
+          "hints": [
+            "Gradien = naik untuk setiap maju satu langkah.",
+            "Mulai dari A. Hitung dulu berapa kotak maju ke kanan.",
+            "Contoh serupa: maju 2 kotak, naik 8 kotak → m = 4."
+          ],
+          "misconceptions": ["swap-dx-dy", "sign-direction"],
+          "literacyProcess": "employ"
+        }
+      ]
+    }
+  ]
+}

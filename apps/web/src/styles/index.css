@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Token warna (design.md §2.1) — tema hijau pastel & kuning pastel.
+ * Disimpan sebagai "R G B" agar bisa dipakai Tailwind dengan opacity.
+ * Δx (biru) dan Δy (oranye) TIDAK boleh dipakai untuk hal lain (agents.md aturan 5).
+ */
+:root {
+  --bg: 244 250 242; /* #F4FAF2 hijau sangat muda */
+  --surface: 255 255 255;
+  --text: 31 42 36; /* #1F2A24 */
+  --text-muted: 84 99 90; /* #54635A */
+  --primary: 47 107 79; /* #2F6B4F hijau tua — tombol utama (kontras 6,4:1) */
+  --on-primary: 255 255 255;
+  --mint: 220 242 225; /* #DCF2E1 hijau pastel — latar kartu/aksen */
+  --mint-strong: 183 228 199; /* #B7E4C7 */
+  --lemon: 255 248 214; /* #FFF8D6 kuning pastel — sorotan */
+  --lemon-strong: 255 229 143; /* #FFE58F */
+  --dx: 37 99 235; /* #2563EB */
+  --dy: 194 65 12; /* #C2410C */
+  --line: 109 40 217; /* #6D28D9 */
+  --line-2: 100 116 139; /* #64748B */
+  --grid: 222 232 224; /* #DEE8E0 */
+  --axis: 120 135 126; /* #78877E */
+  --success: 21 128 61; /* #15803D */
+  --warn: 133 100 4; /* #856404 kuning tua (bukan oranye Δy) */
+  --focus: 29 78 216; /* #1D4ED8 */
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: 17 30 24;
+    --surface: 26 42 34;
+    --text: 232 240 234;
+    --text-muted: 163 181 170;
+    --primary: 134 214 168; /* #86D6A8 */
+    --on-primary: 17 30 24;
+    --mint: 33 58 45;
+    --mint-strong: 52 88 68;
+    --lemon: 58 53 30;
+    --lemon-strong: 233 214 138;
+    --dx: 96 165 250;
+    --dy: 251 146 60;
+    --line: 167 139 250;
+    --line-2: 148 163 184;
+    --grid: 44 64 53;
+    --axis: 120 140 128;
+    --success: 74 222 128;
+    --warn: 250 214 102;
+    --focus: 147 197 253;
+    color-scheme: dark;
+  }
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply bg-bg font-sans text-body text-text antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid rgb(var(--focus));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

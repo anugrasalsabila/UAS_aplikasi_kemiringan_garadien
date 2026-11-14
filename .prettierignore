@@ -1,0 +1,13 @@
+node_modules
+dist
+dev-dist
+pnpm-lock.yaml
+*.md
+*.docx
+*.pdf
+dist-app
+dist-lab
+apps/web/android
+rilis
+
+rilis

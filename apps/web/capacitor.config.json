@@ -1,0 +1,10 @@
+{
+  "appId": "id.gradika.app",
+  "appName": "GRADIKA",
+  "webDir": "dist-app",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}

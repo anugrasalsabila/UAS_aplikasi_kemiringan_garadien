@@ -1,0 +1,125 @@
+{
+  "id": "M2",
+  "title": "Arah Garis dan Tanda Gradien",
+  "prerequisites": ["M1"],
+  "segments": [
+    {
+      "id": "M2-S1",
+      "concept": "tanda-gradien",
+      "title": "Baca garis dari kiri ke kanan",
+      "steps": [
+        {
+          "type": "animation",
+          "id": "M2-S1-AN1",
+          "line": { "p1": [-4, -3], "p2": [4, 3] },
+          "text": "Baca garis dari kiri ke kanan. Garis ini naik. Gradiennya positif.",
+          "sign": "+"
+        },
+        {
+          "type": "animation",
+          "id": "M2-S1-AN2",
+          "line": { "p1": [-4, 3], "p2": [4, -2] },
+          "text": "Baca garis dari kiri ke kanan. Garis ini turun. Gradiennya negatif.",
+          "sign": "−"
+        },
+        {
+          "type": "animation",
+          "id": "M2-S1-AN3",
+          "line": { "p1": [-4, 2], "p2": [4, 2] },
+          "text": "Garis ini maju, tetapi tidak naik. Gradiennya 0.",
+          "sign": "0"
+        },
+        {
+          "type": "animation",
+          "id": "M2-S1-AN4",
+          "line": { "p1": [2, -4], "p2": [2, 4] },
+          "text": "Garis tegak tidak bisa maju ke kanan. Tidak bisa dibagi. Gradiennya tidak terdefinisi.",
+          "sign": "tidak terdefinisi"
+        }
+      ]
+    },
+    {
+      "id": "M2-S2",
+      "concept": "tanda-gradien",
+      "title": "Kelompokkan tanda gradien",
+      "steps": [
+        {
+          "type": "practice",
+          "id": "M2-S2-P1",
+          "format": "classify_sign",
+          "stem": "Kelompokkan setiap garis menurut tanda gradiennya.",
+          "lines": [
+            { "id": "a", "p1": [-3, -1], "p2": [3, 4] },
+            { "id": "b", "p1": [-2, 4], "p2": [3, -3] },
+            { "id": "c", "p1": [-4, -1], "p2": [4, -1] },
+            { "id": "d", "p1": [-1, -4], "p2": [-1, 3] },
+            { "id": "e", "p1": [-4, 4], "p2": [4, 1] },
+            { "id": "f", "p1": [0, -3], "p2": [2, 5] }
+          ],
+          "solutionSteps": [
+            "Baca setiap garis dari kiri ke kanan.",
+            "Naik → positif: a, f. Turun → negatif: b, e.",
+            "Datar → nol: c. Tegak → tidak terdefinisi: d."
+          ],
+          "hints": [
+            "Baca garis dari kiri ke kanan. Naik berarti positif.",
+            "Mulai dari garis yang datar atau tegak dulu.",
+            "Contoh: garis dari kiri bawah ke kanan atas → positif."
+          ],
+          "misconceptions": ["sign-direction", "zero-undefined-swap"],
+          "literacyProcess": "interpret"
+        },
+        {
+          "type": "practice",
+          "id": "M2-S2-P2",
+          "format": "classify_sign",
+          "stem": "Kelompokkan setiap garis menurut tanda gradiennya.",
+          "lines": [
+            { "id": "a", "p1": [-4, -4], "p2": [2, 5] },
+            { "id": "b", "p1": [-3, 5], "p2": [3, -1] },
+            { "id": "c", "p1": [3, -5], "p2": [3, 2] },
+            { "id": "d", "p1": [-5, 3], "p2": [5, 3] },
+            { "id": "e", "p1": [-5, -2], "p2": [5, 0] },
+            { "id": "f", "p1": [-1, 5], "p2": [1, -5] }
+          ],
+          "solutionSteps": [
+            "Baca setiap garis dari kiri ke kanan.",
+            "Naik → positif: a, e. Turun → negatif: b, f.",
+            "Datar → nol: d. Tegak → tidak terdefinisi: c."
+          ],
+          "hints": [
+            "Baca garis dari kiri ke kanan. Naik berarti positif.",
+            "Garis e naik sedikit sekali. Lihat ujung kirinya dan ujung kanannya.",
+            "Contoh: garis dari kiri atas ke kanan bawah → negatif."
+          ],
+          "misconceptions": ["sign-direction", "zero-undefined-swap"],
+          "literacyProcess": "interpret"
+        },
+        {
+          "type": "practice",
+          "id": "M2-S2-P3",
+          "format": "classify_sign",
+          "stem": "Kelompokkan setiap garis menurut tanda gradiennya.",
+          "lines": [
+            { "id": "a", "p1": [-5, -3], "p2": [5, -3] },
+            { "id": "b", "p1": [4, -5], "p2": [4, 5] },
+            { "id": "c", "p1": [-5, 1], "p2": [5, -1] },
+            { "id": "d", "p1": [-2, -5], "p2": [-1, 5] }
+          ],
+          "solutionSteps": [
+            "Baca setiap garis dari kiri ke kanan.",
+            "Naik → positif: d. Turun → negatif: c.",
+            "Datar → nol: a. Tegak → tidak terdefinisi: b."
+          ],
+          "hints": [
+            "Garis datar tidak naik. Garis tegak tidak maju.",
+            "Garis c turun sedikit sekali. Bandingkan ujung kiri dan kanannya.",
+            "Contoh: garis datar → gradien 0."
+          ],
+          "misconceptions": ["sign-direction", "zero-undefined-swap"],
+          "literacyProcess": "interpret"
+        }
+      ]
+    }
+  ]
+}

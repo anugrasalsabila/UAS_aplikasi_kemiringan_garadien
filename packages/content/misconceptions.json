@@ -1,0 +1,65 @@
+[
+  {
+    "id": "swap-dx-dy",
+    "label": "Δx dan Δy tertukar",
+    "feedback": "Cek langkah 3: Δy (naik-turun) ada di atas.",
+    "fix": "Tulis m = Δy / Δx, lalu masukkan lagi angkanya.",
+    "findings": ["TW-2", "TW-5"]
+  },
+  {
+    "id": "inconsistent-order",
+    "label": "Urutan pengurangan tidak konsisten",
+    "feedback": "Cek langkah 2: urutan titik di atas dan di bawah berbeda.",
+    "fix": "Titik yang di depan di atas, di depan juga di bawah.",
+    "findings": ["TW-5"]
+  },
+  {
+    "id": "neg-subtraction",
+    "label": "Salah mengurangi bilangan negatif",
+    "feedback": "Cek pengurangannya: mengurangi bilangan negatif sama dengan menambah.",
+    "fix": "Contoh: 2 − (−2) = 2 + 2 = 4.",
+    "findings": ["A-2"]
+  },
+  {
+    "id": "sign-direction",
+    "label": "Tanda gradien tertukar",
+    "feedback": "Cek arah garisnya. Baca garis dari kiri ke kanan.",
+    "fix": "Naik ke kanan berarti positif. Turun ke kanan berarti negatif.",
+    "findings": ["TW-3"]
+  },
+  {
+    "id": "compare-dy-only",
+    "label": "Membandingkan naiknya saja",
+    "feedback": "Bandingkan naik untuk setiap maju satu langkah.",
+    "fix": "Hitung Δy / Δx untuk kedua garis, lalu bandingkan.",
+    "findings": ["TW-2"]
+  },
+  {
+    "id": "zero-undefined-swap",
+    "label": "Gradien 0 dan tidak terdefinisi tertukar",
+    "feedback": "Garis datar punya Δy = 0. Garis tegak punya Δx = 0.",
+    "fix": "Nol dibagi angka = 0. Angka dibagi nol tidak terdefinisi.",
+    "findings": ["TW-3"]
+  },
+  {
+    "id": "swap-xy",
+    "label": "Koordinat x dan y tertukar",
+    "feedback": "Cek urutannya: x dulu (kanan/kiri), baru y (atas/bawah).",
+    "fix": "Mulai dari O. Geser ke kanan atau kiri dulu, lalu ke atas atau bawah.",
+    "findings": ["A-2"]
+  },
+  {
+    "id": "coordinate-sign",
+    "label": "Tanda koordinat terbalik",
+    "feedback": "Cek tandanya: kiri dari O berarti x negatif, bawah O berarti y negatif.",
+    "fix": "Kanan dan atas positif. Kiri dan bawah negatif.",
+    "findings": ["A-2"]
+  },
+  {
+    "id": "subtract-as-add",
+    "label": "Pengurangan dihitung sebagai penjumlahan",
+    "feedback": "Cek tandanya: soal ini pengurangan. Mengurangi bilangan positif berarti bergerak ke kiri.",
+    "fix": "Gunakan garis bilangan: mulai dari angka pertama, lalu melangkah ke kiri.",
+    "findings": ["A-2"]
+  }
+]

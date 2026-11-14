@@ -1,0 +1,19 @@
+node_modules/
+dist/
+dev-dist/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+# Android signing key — simpan di tempat aman, JANGAN di-commit
+*.keystore
+*.apk
+*.aab
+# Berkas sementara Office
+~$*
+dist-app/
+dist-lab/
+# Hasil siap bagi (APK & versi lab) — dibagikan langsung, tidak masuk Git
+rilis/
+apps/web/android/local.properties

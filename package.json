@@ -1,0 +1,29 @@
+{
+  "name": "gradika",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Aplikasi belajar kemiringan (gradien) garis untuk siswa SMP kelas VIII",
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "dev:api": "pnpm --filter api dev",
+    "build": "pnpm content:validate && pnpm --filter web build",
+    "test": "pnpm -r test",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "content:validate": "node packages/content/scripts/validate.mjs",
+    "instrument:docx": "node packages/content/scripts/instrument-docx.cjs . \"Instrumen Pretest-Posttest Literasi Gradien.docx\"",
+    "build:lab": "pnpm content:validate && pnpm --filter web build:lab",
+    "build:apk": "pnpm content:validate && pnpm --filter web build:app && cd apps/web && npx cap sync android && cd android && gradlew.bat assembleRelease",
+    "forms:docx": "node packages/content/scripts/forms-docx.cjs . ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.14.0",
+    "eslint": "^9.14.0",
+    "eslint-plugin-react-hooks": "^5.0.0",
+    "globals": "^15.12.0",
+    "prettier": "^3.3.3",
+    "typescript": "^5.6.3",
+    "typescript-eslint": "^8.13.0"
+  }
+}

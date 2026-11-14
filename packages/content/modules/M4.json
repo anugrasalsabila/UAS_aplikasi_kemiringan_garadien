@@ -1,0 +1,110 @@
+{
+  "id": "M4",
+  "title": "Gradien dari Dua Titik",
+  "prerequisites": ["M3"],
+  "segments": [
+    {
+      "id": "M4-S3",
+      "concept": "gradien-dua-titik",
+      "title": "Latihan gradien dari dua titik",
+      "steps": [
+        {
+          "type": "worked_example",
+          "id": "M4-S3-WE1",
+          "points": { "p1": [1, 2], "p2": [4, 8] },
+          "lines": [
+            "Titik 1 = (1, 2), Titik 2 = (4, 8)",
+            "Δy = y₂ − y₁ = 8 − 2 = 6",
+            "Δx = x₂ − x₁ = 4 − 1 = 3",
+            "m = Δy / Δx = 6 / 3 = 2"
+          ]
+        },
+        {
+          "type": "practice",
+          "id": "M4-S3-P1",
+          "format": "two_point",
+          "stem": "Tentukan gradien garis yang melalui A(−2, 1) dan B(2, −7).",
+          "points": { "p1": [-2, 1], "p2": [2, -7] },
+          "labels": ["A", "B"],
+          "answer": { "num": -2, "den": 1 },
+          "solutionSteps": ["Δy = −7 − 1 = −8", "Δx = 2 − (−2) = 4", "m = −8 / 4 = −2"],
+          "hints": [
+            "Gradien = naik untuk setiap maju satu langkah.",
+            "Pilih B sebagai titik di depan. Mulai dari Δy = −7 − 1.",
+            "Contoh serupa: (0, 4) dan (2, 0) → Δy = −4, Δx = 2, m = −2."
+          ],
+          "misconceptions": ["swap-dx-dy", "inconsistent-order", "neg-subtraction"],
+          "literacyProcess": "employ"
+        },
+        {
+          "type": "practice",
+          "id": "M4-S3-P2",
+          "format": "two_point",
+          "stem": "Tentukan gradien garis yang melalui C(1, −2) dan D(4, 4).",
+          "points": { "p1": [1, -2], "p2": [4, 4] },
+          "labels": ["C", "D"],
+          "answer": { "num": 2, "den": 1 },
+          "solutionSteps": ["Δy = 4 − (−2) = 6", "Δx = 4 − 1 = 3", "m = 6 / 3 = 2"],
+          "hints": [
+            "Gradien = naik untuk setiap maju satu langkah.",
+            "Pilih D sebagai titik di depan. Mulai dari Δy = 4 − (−2).",
+            "Contoh serupa: (0, 1) dan (2, 5) → Δy = 4, Δx = 2, m = 2."
+          ],
+          "misconceptions": ["swap-dx-dy", "inconsistent-order", "neg-subtraction"],
+          "literacyProcess": "employ"
+        },
+        {
+          "type": "practice",
+          "id": "M4-S3-P3",
+          "format": "two_point",
+          "stem": "Tentukan gradien garis yang melalui E(−3, 2) dan F(3, 5).",
+          "points": { "p1": [-3, 2], "p2": [3, 5] },
+          "labels": ["E", "F"],
+          "answer": { "num": 1, "den": 2 },
+          "solutionSteps": ["Δy = 5 − 2 = 3", "Δx = 3 − (−3) = 6", "m = 3 / 6 = 1/2"],
+          "hints": [
+            "Gradien = naik untuk setiap maju satu langkah.",
+            "Pilih F sebagai titik di depan. Mulai dari Δx = 3 − (−3).",
+            "Contoh serupa: (0, 0) dan (4, 2) → Δy = 2, Δx = 4, m = 1/2."
+          ],
+          "misconceptions": ["swap-dx-dy", "inconsistent-order", "neg-subtraction"],
+          "literacyProcess": "employ"
+        },
+        {
+          "type": "practice",
+          "id": "M4-S3-P4",
+          "format": "two_point",
+          "stem": "Tentukan gradien garis yang melalui G(−1, 3) dan H(4, 3).",
+          "points": { "p1": [-1, 3], "p2": [4, 3] },
+          "labels": ["G", "H"],
+          "answer": { "num": 0, "den": 1 },
+          "solutionSteps": ["Δy = 3 − 3 = 0", "Δx = 4 − (−1) = 5", "m = 0 / 5 = 0"],
+          "hints": [
+            "Lihat nilai y kedua titik. Apakah garisnya naik?",
+            "Mulai dari Δy = 3 − 3.",
+            "Contoh serupa: (0, 2) dan (5, 2) → Δy = 0, m = 0."
+          ],
+          "misconceptions": ["zero-undefined-swap", "neg-subtraction"],
+          "literacyProcess": "employ"
+        },
+        {
+          "type": "practice",
+          "id": "M4-S3-P5",
+          "format": "two_point",
+          "stem": "Tentukan gradien garis yang melalui K(2, −3) dan L(2, 4).",
+          "points": { "p1": [2, -3], "p2": [2, 4] },
+          "labels": ["K", "L"],
+          "answer": null,
+          "solutionSteps": ["Δy = 4 − (−3) = 7", "Δx = 2 − 2 = 0", "m = 7 / 0 → tidak terdefinisi"],
+          "hints": [
+            "Lihat nilai x kedua titik. Apakah garisnya maju?",
+            "Mulai dari Δx = 2 − 2.",
+            "Contoh serupa: (1, 0) dan (1, 5) → Δx = 0, tidak terdefinisi."
+          ],
+          "misconceptions": ["zero-undefined-swap", "neg-subtraction"],
+          "literacyProcess": "employ"
+        }
+      ]
+    }
+  ]
+}

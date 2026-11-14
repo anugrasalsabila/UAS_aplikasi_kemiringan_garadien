@@ -1,0 +1,449 @@
+{
+  "kind": "posttest",
+  "title": "Tes Akhir Literasi Matematis",
+  "instructions": [
+    "Ada 4 soal. Setiap soal berisi beberapa langkah.",
+    "Isi setiap langkah. Boleh memakai kertas coretan.",
+    "Tidak ada batas waktu. Kerjakan dengan tenang.",
+    "Setelah setiap soal, nilai seberapa berat kamu berpikir.",
+    "Setelah dikumpulkan, kamu bisa melihat skor dan pembahasan Tes Awal dan Tes Akhir."
+  ],
+  "items": [
+    {
+      "id": "POST-1",
+      "parallelOf": "PRE-1",
+      "literacyProcess": "reason",
+      "indicator": "Mathematical Reasoning",
+      "title": "Memilih Jalur Sepeda",
+      "figure": {
+        "kind": "triangle",
+        "object": "wedge",
+        "name": "jalur",
+        "rise": 15,
+        "run": 150,
+        "riseLabel": "15 m",
+        "runLabel": "?"
+      },
+      "stem": [
+        "Panitia lomba sepeda santai ingin membuat jalur naik ke puncak bukit. Puncak bukit 15 m lebih tinggi dari titik awal.",
+        "Agar anak-anak kuat mengayuh, gradien jalur paling besar 1/10. Panitia ingin jalur sependek mungkin.",
+        "Ada tiga pilihan panjang mendatar jalur: Jalur A 120 m, Jalur B 150 m, Jalur C 200 m."
+      ],
+      "question": "Jalur mana yang sebaiknya dipilih panitia? Jelaskan alasan matematisnya.",
+      "rubric": [
+        {
+          "key": "Gradien = tinggi / panjang mendatar; syarat m ≤ 1/10 dan sependek mungkin.",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "POST-1.T1",
+              "prompt": "Langkah 1. Apa yang perlu dihitung untuk setiap jalur?",
+              "kind": "choice",
+              "options": [
+                "Panjang jalur saja, lalu pilih yang paling pendek.",
+                "Gradien = tinggi ÷ panjang mendatar, lalu bandingkan dengan 1/10.",
+                "Tinggi × panjang mendatar."
+              ],
+              "correct": 1,
+              "explanation": "Kecuraman diukur dengan gradien = naik ÷ mendatar, lalu dibandingkan dengan batasnya."
+            }
+          ]
+        },
+        {
+          "key": "A: 15/120 = 1/8. B: 15/150 = 1/10.",
+          "maxScore": 2,
+          "parts": [
+            {
+              "id": "POST-1.T2a",
+              "prompt": "Langkah 2a. Gradien Jalur A = …",
+              "kind": "number",
+              "answer": "1/8",
+              "explanation": "15 ÷ 120 = 1/8."
+            },
+            {
+              "id": "POST-1.T2b",
+              "prompt": "Langkah 2b. Gradien Jalur B = …",
+              "kind": "number",
+              "answer": "1/10",
+              "explanation": "15 ÷ 150 = 1/10."
+            }
+          ]
+        },
+        {
+          "key": "A terlalu curam (1/8 > 1/10); B = 1/10 memenuhi; C = 3/40 memenuhi.",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "POST-1.T3",
+              "prompt": "Langkah 3. Jalur mana saja yang memenuhi batas 1/10?",
+              "kind": "choice",
+              "options": ["Hanya A", "A dan B", "B dan C", "Semua jalur"],
+              "correct": 2,
+              "explanation": "A: 1/8 > 1/10 (terlalu curam). B: 1/10 (tepat di batas). C: 15 ÷ 200 = 3/40 < 1/10."
+            }
+          ]
+        },
+        {
+          "key": "Memilih Jalur B.",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "POST-1.T4",
+              "prompt": "Langkah 4. Jalur mana yang sebaiknya dipilih?",
+              "kind": "choice",
+              "options": ["Jalur A", "Jalur B", "Jalur C"],
+              "correct": 1,
+              "explanation": "B memenuhi batas dan lebih pendek daripada C."
+            }
+          ]
+        },
+        {
+          "key": "B memenuhi batas dan paling pendek di antara yang memenuhi.",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "POST-1.T5",
+              "prompt": "Langkah 5. Alasan yang paling tepat adalah …",
+              "kind": "choice",
+              "options": [
+                "B paling pendek dari semua jalur.",
+                "B memenuhi batas 1/10 dan paling pendek di antara jalur yang memenuhi.",
+                "C paling landai, jadi pasti paling baik."
+              ],
+              "correct": 1,
+              "explanation": "A paling pendek tetapi terlalu curam. C memenuhi tetapi 50 m lebih panjang."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POST-2",
+      "parallelOf": "PRE-2",
+      "literacyProcess": "formulate",
+      "indicator": "Formulating Situations Mathematically",
+      "title": "Tarif Parkir",
+      "stem": [
+        "Ayah mencatat tarif parkir mobil di pusat perbelanjaan. Parkir 2 jam tarifnya Rp5.000. Parkir 5 jam tarifnya Rp11.000.",
+        "Tarif bertambah dengan besar yang sama untuk setiap 1 jam.",
+        "Besok Ayah akan parkir selama 7 jam. Ayah membawa uang Rp14.000."
+      ],
+      "question": "Ubahlah situasi ini menjadi model gradien, lalu tentukan apakah uang Ayah cukup.",
+      "rubric": [
+        {
+          "key": "Ditanya: cukupkah Rp14.000 untuk 7 jam?",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "POST-2.T1",
+              "prompt": "Langkah 1. Apa yang ditanyakan?",
+              "kind": "choice",
+              "options": [
+                "Tarif parkir 2 jam.",
+                "Apakah uang Rp14.000 cukup untuk parkir 7 jam.",
+                "Lama parkir dengan uang Rp11.000."
+              ],
+              "correct": 1,
+              "explanation": "Yang ditanyakan: cukupkah Rp14.000 untuk parkir 7 jam."
+            }
+          ]
+        },
+        {
+          "key": "x = lama parkir, y = tarif: (2, 5.000) dan (5, 11.000).",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "POST-2.T2",
+              "prompt": "Langkah 2. Jika x = lama parkir (jam) dan y = tarif (Rp), dua titiknya adalah …",
+              "kind": "choice",
+              "options": [
+                "(2, 5.000) dan (5, 11.000)",
+                "(5.000, 2) dan (11.000, 5)",
+                "(2, 5) dan (5.000, 11.000)"
+              ],
+              "correct": 0,
+              "explanation": "Titik ditulis (x, y) = (lama parkir, tarif)."
+            }
+          ]
+        },
+        {
+          "key": "m = (y₂ − y₁)/(x₂ − x₁).",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "POST-2.T3",
+              "prompt": "Langkah 3. Model gradien (tambahan tarif per jam) yang tepat:",
+              "kind": "choice",
+              "options": [
+                "m = (5 − 2) / (11.000 − 5.000)",
+                "m = (11.000 − 5.000) / (5 − 2)",
+                "m = 11.000 / 5"
+              ],
+              "correct": 1,
+              "explanation": "Perubahan tarif (y) di atas, perubahan lama parkir (x) di bawah."
+            }
+          ]
+        },
+        {
+          "key": "m = 2.000 rupiah per jam.",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "POST-2.T4",
+              "prompt": "Langkah 4. m = …",
+              "kind": "number",
+              "answer": "2000",
+              "unit": "rupiah per jam",
+              "explanation": "6.000 ÷ 3 = 2.000 rupiah per jam."
+            }
+          ]
+        },
+        {
+          "key": "Tarif 7 jam = Rp15.000.",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "POST-2.T5",
+              "prompt": "Langkah 5. Tarif parkir 7 jam = Rp …",
+              "kind": "number",
+              "answer": "15000",
+              "explanation": "11.000 + (7 − 5) × 2.000 = 15.000."
+            }
+          ]
+        },
+        {
+          "key": "Tidak cukup, kurang Rp1.000.",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "POST-2.T6",
+              "prompt": "Langkah 6. Kesimpulannya …",
+              "kind": "choice",
+              "options": [
+                "Cukup, masih sisa Rp1.000.",
+                "Tidak cukup, kurang Rp1.000.",
+                "Tidak cukup, kurang Rp3.000."
+              ],
+              "correct": 1,
+              "explanation": "Rp14.000 < Rp15.000, jadi kurang Rp1.000."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POST-3",
+      "parallelOf": "PRE-3",
+      "literacyProcess": "employ",
+      "indicator": "Employing Mathematical Concepts, Facts, and Procedures",
+      "title": "Tali Flying Fox",
+      "figure": {
+        "kind": "triangle",
+        "object": "cable",
+        "name": "tali",
+        "rise": 4,
+        "run": 6,
+        "pointLabels": ["A", "B"]
+      },
+      "stem": [
+        "Tali flying fox di perkemahan digambar pada bidang koordinat dengan satuan meter. Sumbu x menunjukkan jarak mendatar dan sumbu y menunjukkan tinggi.",
+        "Ujung atas tali berada di titik A(1, 6). Ujung bawahnya berada di titik B(7, 2)."
+      ],
+      "question": "Tentukan gradien tali flying fox tersebut.",
+      "rubric": [
+        {
+          "key": "A(1, 6): x₁ = 1, y₁ = 6; B(7, 2): x₂ = 7, y₂ = 2.",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "POST-3.T1",
+              "prompt": "Langkah 1. Pasangan koordinat yang tepat (A sebagai titik 1):",
+              "kind": "choice",
+              "options": [
+                "x₁ = 1, y₁ = 6, x₂ = 7, y₂ = 2",
+                "x₁ = 6, y₁ = 1, x₂ = 2, y₂ = 7",
+                "x₁ = 1, y₁ = 7, x₂ = 6, y₂ = 2"
+              ],
+              "correct": 0,
+              "explanation": "Titik ditulis (x, y): A(1, 6) → x₁ = 1, y₁ = 6. B(7, 2) → x₂ = 7, y₂ = 2."
+            }
+          ]
+        },
+        {
+          "key": "Δy = 2 − 6 = −4; Δx = 7 − 1 = 6.",
+          "maxScore": 2,
+          "parts": [
+            {
+              "id": "POST-3.T2a",
+              "prompt": "Langkah 2a. Δy = y₂ − y₁ = …",
+              "kind": "number",
+              "answer": "-4",
+              "explanation": "2 − 6 = −4."
+            },
+            {
+              "id": "POST-3.T2b",
+              "prompt": "Langkah 2b. Δx = x₂ − x₁ = …",
+              "kind": "number",
+              "answer": "6",
+              "explanation": "7 − 1 = 6."
+            }
+          ]
+        },
+        {
+          "key": "m = −4/6 = −2/3 (urutan B lebih dulu juga −2/3).",
+          "maxScore": 2,
+          "parts": [
+            {
+              "id": "POST-3.T3a",
+              "prompt": "Langkah 3a. m = Δy ÷ Δx = …",
+              "kind": "number",
+              "answer": "-2/3",
+              "explanation": "−4 ÷ 6 = −2/3."
+            },
+            {
+              "id": "POST-3.T3b",
+              "prompt": "Langkah 3b. Jika B dihitung lebih dulu: m = (y₁ − y₂) ÷ (x₁ − x₂) = …",
+              "kind": "number",
+              "answer": "-2/3",
+              "explanation": "(6 − 2) ÷ (1 − 7) = 4 ÷ (−6) = −2/3. Urutan bebas, asal sama di atas dan di bawah."
+            }
+          ]
+        },
+        {
+          "key": "Gradien −2/3: turun 2 m tiap 3 m mendatar.",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "POST-3.T4",
+              "prompt": "Langkah 4. Arti gradien ini adalah …",
+              "kind": "choice",
+              "options": [
+                "Tali naik 2 m untuk setiap 3 m mendatar.",
+                "Tali turun 2 m untuk setiap 3 m mendatar.",
+                "Tali turun 3 m untuk setiap 2 m mendatar."
+              ],
+              "correct": 1,
+              "explanation": "Gradien negatif berarti turun dari kiri ke kanan: turun 2 untuk setiap maju 3."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POST-4",
+      "parallelOf": "PRE-4",
+      "literacyProcess": "interpret",
+      "indicator": "Interpreting, Applying, and Evaluating Mathematical Outcomes",
+      "title": "Sketsa Tangga Taman",
+      "figure": {
+        "kind": "triangle",
+        "object": "stairs",
+        "name": "tangga",
+        "rise": 2,
+        "run": 6,
+        "pointLabels": ["K", "L"]
+      },
+      "stem": [
+        "Rani menggambar sisi tangga taman pada bidang koordinat (satuan meter). Kaki tangga berada di titik K(−6, 0) dan puncak tangga berada di titik L(0, 2).",
+        "Rani menghitung: m = (2 − 0) / (−6 − 0) = 2 / (−6) = −1/3.",
+        "Rani menyimpulkan: \"Gradiennya negatif, jadi tangga ini turun dari kiri ke kanan.\""
+      ],
+      "question": "Apakah kesimpulan Rani benar? Tentukan gradien yang benar.",
+      "rubric": [
+        {
+          "key": "Urutan tidak konsisten (atas L − K, bawah K − L).",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "POST-4.T1",
+              "prompt": "Langkah 1. Di mana kesalahan Rani?",
+              "kind": "choice",
+              "options": [
+                "Urutan di atas (L − K) dan di bawah (K − L) berbeda.",
+                "Rani salah membagi 2 dengan −6.",
+                "Rani seharusnya tidak memakai bilangan negatif."
+              ],
+              "correct": 0,
+              "explanation": "Titik yang di depan di atas, harus di depan juga di bawah."
+            }
+          ]
+        },
+        {
+          "key": "Δy = 2 − 0 = 2.",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "POST-4.T2",
+              "prompt": "Langkah 2. Δy = y_L − y_K = …",
+              "kind": "number",
+              "answer": "2",
+              "explanation": "2 − 0 = 2."
+            }
+          ]
+        },
+        {
+          "key": "Δx = 0 − (−6) = 6.",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "POST-4.T3",
+              "prompt": "Langkah 3. Δx = x_L − x_K = …",
+              "kind": "number",
+              "answer": "6",
+              "explanation": "0 − (−6) = 0 + 6 = 6."
+            }
+          ]
+        },
+        {
+          "key": "m = 2/6 = 1/3.",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "POST-4.T4",
+              "prompt": "Langkah 4. m = …",
+              "kind": "number",
+              "answer": "1/3",
+              "explanation": "2 ÷ 6 = 1/3."
+            }
+          ]
+        },
+        {
+          "key": "Dari K ke L ke kanan dan naik → gradien positif.",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "POST-4.T5",
+              "prompt": "Langkah 5. Bagaimana menilai kewajaran jawaban?",
+              "kind": "choice",
+              "options": [
+                "Dari K ke L bergerak ke kanan dan naik, jadi gradien harus positif.",
+                "Gradien tangga selalu negatif.",
+                "Gradien negatif karena x titik K negatif."
+              ],
+              "correct": 0,
+              "explanation": "Baca garis dari kiri ke kanan: naik berarti positif. Jadi −1/3 tidak masuk akal."
+            }
+          ]
+        },
+        {
+          "key": "Tidak setuju; gradien 1/3.",
+          "maxScore": 1,
+          "parts": [
+            {
+              "id": "POST-4.T6",
+              "prompt": "Langkah 6. Kesimpulanmu …",
+              "kind": "choice",
+              "options": [
+                "Setuju; gradiennya −1/3.",
+                "Tidak setuju; gradiennya 1/3 dan tangga naik dari kiri ke kanan.",
+                "Tidak setuju; gradiennya 3."
+              ],
+              "correct": 1,
+              "explanation": "Gradien 1/3: tangga naik 1 m untuk setiap 3 m mendatar."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

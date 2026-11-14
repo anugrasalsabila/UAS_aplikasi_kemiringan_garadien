@@ -1,0 +1,173 @@
+{
+  "id": "M1",
+  "title": "Seberapa Miring?",
+  "prerequisites": ["M0"],
+  "segments": [
+    {
+      "id": "M1-S1",
+      "concept": "kecuraman",
+      "title": "Garis bisa naik dan maju",
+      "steps": [
+        {
+          "type": "free_explore",
+          "id": "M1-S1-EX1",
+          "start": { "p1": [-2, -1], "p2": [2, 3] },
+          "text": "Geser titik B ke atas, lalu ke kanan. Perhatikan garisnya."
+        }
+      ]
+    },
+    {
+      "id": "M1-S2",
+      "concept": "kecuraman",
+      "title": "Naik untuk setiap maju satu",
+      "steps": [
+        {
+          "type": "worked_example",
+          "id": "M1-S2-WE1",
+          "points": { "p1": [0, 0], "p2": [1, 3] },
+          "labels": ["●", "■"],
+          "hideCoordinates": true,
+          "lines": [
+            "Garis a dimulai dari titik ●.",
+            "Maju 1 kotak ke kanan.",
+            "Naik 3 kotak. Naik 3 untuk setiap maju 1.",
+            "Perbandingan naik dan maju disebut gradien. Gradien garis a = 3."
+          ],
+          "reveal": ["points", "dx", "dy", "all"]
+        },
+        {
+          "type": "worked_example",
+          "id": "M1-S2-WE2",
+          "points": { "p1": [0, 0], "p2": [4, 6] },
+          "labels": ["●", "■"],
+          "hideCoordinates": true,
+          "lines": [
+            "Garis b dimulai dari titik ●.",
+            "Maju 4 kotak ke kanan.",
+            "Naik 6 kotak. Naiknya lebih banyak dari garis a.",
+            "Tetapi untuk setiap maju 1, garis b naik 6/4 = 1,5. Garis a lebih curam."
+          ],
+          "reveal": ["points", "dx", "dy", "all"]
+        }
+      ]
+    },
+    {
+      "id": "M1-S3",
+      "concept": "kecuraman",
+      "title": "Garis mana yang lebih curam?",
+      "steps": [
+        {
+          "type": "practice",
+          "id": "M1-S3-P1",
+          "format": "compare_steepness",
+          "stem": "Garis mana yang lebih curam?",
+          "compare": {
+            "lines": [
+              { "id": "a", "p1": [0, 0], "p2": [2, 4] },
+              { "id": "b", "p1": [0, 0], "p2": [5, 5] }
+            ],
+            "reasons": [
+              { "text": "Naiknya lebih banyak untuk setiap 1 langkah maju.", "correct": true },
+              {
+                "text": "Ujung garisnya lebih tinggi.",
+                "correct": false,
+                "feedback": "Ujung yang tinggi bisa karena garisnya panjang. Bandingkan naik untuk setiap maju 1."
+              },
+              {
+                "text": "Garisnya lebih panjang.",
+                "correct": false,
+                "feedback": "Panjang garis tidak menentukan kecuraman. Bandingkan naik untuk setiap maju 1."
+              }
+            ]
+          },
+          "solutionSteps": [
+            "Garis a: naik 4, maju 2 → 4/2 = 2.",
+            "Garis b: naik 5, maju 5 → 5/5 = 1.",
+            "2 > 1, jadi garis a lebih curam."
+          ],
+          "hints": [
+            "Kecuraman = naik untuk setiap maju satu langkah.",
+            "Hitung kotak garis a: maju berapa, naik berapa?",
+            "Contoh: naik 6 maju 3 → 2; naik 4 maju 4 → 1. Yang 2 lebih curam."
+          ],
+          "misconceptions": ["compare-dy-only"],
+          "literacyProcess": "reason"
+        },
+        {
+          "type": "practice",
+          "id": "M1-S3-P2",
+          "format": "compare_steepness",
+          "stem": "Garis mana yang lebih curam?",
+          "compare": {
+            "lines": [
+              { "id": "a", "p1": [0, 0], "p2": [6, 3] },
+              { "id": "b", "p1": [0, 0], "p2": [1, 2] }
+            ],
+            "reasons": [
+              {
+                "text": "Garisnya lebih panjang.",
+                "correct": false,
+                "feedback": "Panjang garis tidak menentukan kecuraman. Bandingkan naik untuk setiap maju 1."
+              },
+              { "text": "Naiknya lebih banyak untuk setiap 1 langkah maju.", "correct": true },
+              {
+                "text": "Ujung garisnya lebih tinggi.",
+                "correct": false,
+                "feedback": "Ujung yang tinggi bisa karena garisnya panjang. Bandingkan naik untuk setiap maju 1."
+              }
+            ]
+          },
+          "solutionSteps": [
+            "Garis a: naik 3, maju 6 → 3/6 = 1/2.",
+            "Garis b: naik 2, maju 1 → 2/1 = 2.",
+            "2 > 1/2, jadi garis b lebih curam."
+          ],
+          "hints": [
+            "Kecuraman = naik untuk setiap maju satu langkah.",
+            "Garis a naik lebih tinggi. Tetapi berapa majunya?",
+            "Contoh: naik 4 maju 8 → 1/2. Naik 3 maju 1 → 3."
+          ],
+          "misconceptions": ["compare-dy-only"],
+          "literacyProcess": "reason"
+        },
+        {
+          "type": "practice",
+          "id": "M1-S3-P3",
+          "format": "compare_steepness",
+          "stem": "Garis mana yang lebih curam?",
+          "compare": {
+            "lines": [
+              { "id": "a", "p1": [0, 0], "p2": [3, 6] },
+              { "id": "b", "p1": [0, 0], "p2": [2, 5] }
+            ],
+            "reasons": [
+              {
+                "text": "Ujung garisnya lebih tinggi.",
+                "correct": false,
+                "feedback": "Ujung yang tinggi bisa karena garisnya panjang. Bandingkan naik untuk setiap maju 1."
+              },
+              {
+                "text": "Garisnya lebih panjang.",
+                "correct": false,
+                "feedback": "Panjang garis tidak menentukan kecuraman. Bandingkan naik untuk setiap maju 1."
+              },
+              { "text": "Naiknya lebih banyak untuk setiap 1 langkah maju.", "correct": true }
+            ]
+          },
+          "solutionSteps": [
+            "Garis a: naik 6, maju 3 → 6/3 = 2.",
+            "Garis b: naik 5, maju 2 → 5/2 = 2,5.",
+            "2,5 > 2, jadi garis b lebih curam."
+          ],
+          "hints": [
+            "Kecuraman = naik untuk setiap maju satu langkah.",
+            "Hitung naik dibagi maju untuk setiap garis.",
+            "Contoh: 6/3 = 2 dan 5/2 = 2,5. Mana yang lebih besar?"
+          ],
+          "misconceptions": ["compare-dy-only"],
+          "literacyProcess": "reason"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "angketGuru": {
+    "title": "Angket Respons Guru terhadap Aplikasi GRADIKA",
+    "labels": ["Sangat tidak setuju", "Tidak setuju", "Setuju", "Sangat setuju"],
+    "aspects": [
+      {
+        "label": "Kemudahan penggunaan",
+        "items": [
+          "Aplikasi mudah dipasang di HP siswa dan komputer lab.",
+          "Alur masuk (kata sandi dan data diri) mudah dipandu guru.",
+          "Siswa dapat memakai aplikasi tanpa banyak bantuan guru."
+        ]
+      },
+      {
+        "label": "Kesesuaian dengan pembelajaran",
+        "items": [
+          "Materi sesuai dengan tujuan pembelajaran gradien kelas VIII.",
+          "Urutan modul M0–M5 sesuai untuk tiga pertemuan.",
+          "Soal cerita melatih literasi matematis siswa."
+        ]
+      },
+      {
+        "label": "Dukungan bagi guru",
+        "items": [
+          "Halaman guru memudahkan pengumpulan jawaban siswa.",
+          "Rekap nilai dan N-gain membantu menilai kemajuan siswa.",
+          "Pembahasan per langkah membantu menemukan kesulitan siswa."
+        ]
+      },
+      {
+        "label": "Kemanfaatan",
+        "items": [
+          "Aplikasi membantu siswa yang tertinggal mengikuti penjelasan.",
+          "Aplikasi dapat dipakai tanpa internet di sekolah.",
+          "Saya bersedia memakai aplikasi ini pada pembelajaran berikutnya."
+        ]
+      }
+    ]
+  },
+  "validasiMateri": {
+    "title": "Lembar Validasi Ahli Materi",
+    "aspects": [
+      {
+        "label": "Kesesuaian dengan kurikulum",
+        "items": [
+          "Materi sesuai Capaian Pembelajaran Fase D (persamaan garis lurus).",
+          "Tujuan pembelajaran (TP1–TP6) dirumuskan dengan jelas.",
+          "Cakupan materi pengertian gradien lengkap: naik-maju, tanda, grafik, dua titik, konteks."
+        ]
+      },
+      {
+        "label": "Kebenaran materi",
+        "items": [
+          "Konsep gradien (Δy/Δx, nol, tidak terdefinisi) disajikan dengan benar.",
+          "Contoh, kunci jawaban, dan pembahasan benar.",
+          "Istilah dan simbol (Δx, Δy, m, titik 1/titik 2) konsisten."
+        ]
+      },
+      {
+        "label": "Penyajian dan pengelolaan beban kognitif",
+        "items": [
+          "Materi disajikan dari sederhana ke kompleks (gambar → kata → rumus).",
+          "Setiap layar memuat satu ide dengan teks singkat.",
+          "Contoh lengkap dan contoh bertahap (fading) membantu siswa.",
+          "Umpan balik menunjukkan letak kesalahan dan langkah perbaikan.",
+          "Petunjuk bertingkat membantu tanpa memberi jawaban langsung."
+        ]
+      },
+      {
+        "label": "Literasi matematis",
+        "items": [
+          "Tugas M5 melatih proses merumuskan, menerapkan, menafsirkan, dan bernalar.",
+          "Konteks soal realistis dan dekat dengan kehidupan siswa.",
+          "Soal pretest dan posttest sesuai indikator kisi-kisi.",
+          "Pasangan soal pretest–posttest setara tingkat kesulitannya.",
+          "Pedoman penskoran per tahap jelas dan adil."
+        ]
+      },
+      {
+        "label": "Bahasa",
+        "items": [
+          "Bahasa sesuai tingkat perkembangan siswa SMP.",
+          "Kalimat singkat, jelas, dan tidak bermakna ganda.",
+          "Penulisan sesuai kaidah bahasa Indonesia (PUEBI)."
+        ]
+      }
+    ]
+  },
+  "validasiMedia": {
+    "title": "Lembar Validasi Ahli Media",
+    "aspects": [
+      {
+        "label": "Tampilan",
+        "items": [
+          "Tata letak setiap layar konsisten dan rapi (potret).",
+          "Huruf mudah dibaca pada layar HP kecil.",
+          "Warna hijau-kuning pastel nyaman dan kontras cukup.",
+          "Warna Δx (biru) dan Δy (oranye) konsisten di grafik dan rumus.",
+          "Gambar 3D dan grafik jelas serta tidak menyesatkan perbandingan naik : mendatar.",
+          "Ukuran tombol nyaman diketuk."
+        ]
+      },
+      {
+        "label": "Interaksi dan navigasi",
+        "items": [
+          "Navigasi antarmodul mudah dipahami.",
+          "Tombol Jeda, Ulangi, dan Lanjut berfungsi dengan baik.",
+          "Bidang koordinat interaktif responsif saat titik digeser atau diketuk.",
+          "Umpan balik muncul segera setelah menjawab.",
+          "Tidak ada unsur dekoratif yang mengganggu (musik, animasi hiasan)."
+        ]
+      },
+      {
+        "label": "Teknis",
+        "items": [
+          "Aplikasi mudah dipasang (APK) dan dibuka (versi lab).",
+          "Aplikasi berjalan tanpa internet.",
+          "Aplikasi lancar di HP berspesifikasi rendah.",
+          "Jawaban tersimpan dan dapat dipulihkan (tidak hilang).",
+          "Ekspor dan impor berkas data berfungsi."
+        ]
+      },
+      {
+        "label": "Kemanfaatan",
+        "items": [
+          "Aplikasi mendukung siswa belajar sesuai kecepatannya.",
+          "Aplikasi dapat dipakai di kelas maupun di laboratorium komputer.",
+          "Halaman guru membantu guru merekap hasil belajar."
+        ]
+      }
+    ]
+  }
+}
