@@ -1,5 +1,5 @@
-// Membuat "Kisi-Kisi Soal Mathematical Literacy - GRADIKA.docx" (format tugas: Tabel 2 soal & kisi-kisi).
-// Soal, indikator, dan skor diambil dari assessments/pretest.json (Tes Awal di aplikasi GRADIKA)
+// Membuat "Kisi-Kisi Soal Mathematical Literacy - GRADIKA.docx" (format tugas: Tabel 2 Tes Awal, Tabel 3 Tes Akhir).
+// Soal, indikator, dan skor diambil dari assessments/pretest.json & posttest.json (Tes Awal & Tes Akhir di aplikasi GRADIKA)
 // agar dokumen selalu sama dengan aplikasi. Jalankan dari akar proyek: pnpm kisi:docx
 const fs = require('fs');
 const path = require('path');
@@ -16,6 +16,7 @@ const {
   PageOrientation,
   ShadingType,
   BorderStyle,
+  PageBreak,
 } = require('docx');
 
 const root = process.argv[2] || '.';
@@ -26,6 +27,10 @@ const pre = JSON.parse(
 );
 
 // Kisi-kisi jawaban per tahap (uraian lengkap, sesuai kunci di aplikasi).
+const post = JSON.parse(
+  fs.readFileSync(path.join(root, 'packages/content/assessments/posttest.json'), 'utf8'),
+);
+
 const NARASI = {
   'PRE-1': [
     'Kemiringan ramp diukur dengan gradien, yaitu perbandingan tinggi (perubahan tegak) terhadap panjang mendatar, m = Δy/Δx. Ramp yang dipilih harus memenuhi m ≤ 1/12 dan sependek mungkin. Satuan disamakan dulu: 60 cm = 0,6 m. Jadi saya harus menghitung gradien setiap rancangan, bukan hanya memilih ramp yang paling pendek.',
@@ -55,6 +60,35 @@ const NARASI = {
     'm = Δy/Δx = 2/4 = 1/2.',
     'Menilai kewajaran: dari P ke Q bergerak ke kanan (x: −4 → 0) dan tinggi bertambah (y: 1 → 3). Garis naik dari kiri ke kanan, jadi gradiennya harus positif. Hasil −1/2 tidak masuk akal.',
     'Saya tidak setuju dengan kesimpulan Bimo. Gradien sisi kiri atap adalah 1/2: atap naik 1 m untuk setiap 2 m mendatar menuju puncak, bukan turun.',
+  ],
+  'POST-1': [
+    'Kemiringan jalur diukur dengan gradien, yaitu perbandingan tinggi (perubahan tegak) terhadap panjang mendatar, m = Δy/Δx. Jalur yang dipilih harus memenuhi m ≤ 1/10 dan sependek mungkin. Jadi saya harus menghitung gradien setiap jalur, bukan hanya memilih jalur yang paling pendek.',
+    'Jalur A: m = 15 : 120 = 1/8. Jalur B: m = 15 : 150 = 1/10. Jalur C: m = 15 : 200 = 3/40.',
+    'Dibandingkan dengan batas 1/10: 1/8 > 1/10 sehingga Jalur A terlalu curam; 1/10 = 1/10 sehingga Jalur B tepat memenuhi batas; 3/40 < 1/10 sehingga Jalur C juga memenuhi.',
+    'Panitia sebaiknya memilih Jalur B.',
+    'Alasannya, Jalur B memenuhi batas kemiringan dan paling pendek di antara jalur yang memenuhi. Jalur A memang paling pendek, tetapi terlalu curam bagi anak-anak. Jalur C juga memenuhi, tetapi 50 m lebih panjang.',
+  ],
+  'POST-2': [
+    'Diketahui: parkir 2 jam tarifnya Rp5.000, parkir 5 jam tarifnya Rp11.000, tarif bertambah sama besar untuk setiap 1 jam, dan uang Ayah Rp14.000. Ditanya: apakah uang Ayah cukup untuk parkir 7 jam?',
+    'Menentukan besaran: misalkan x = lama parkir (jam) dan y = tarif (rupiah). Data ditulis sebagai dua titik, yaitu (2, 5.000) dan (5, 11.000).',
+    'Karena tarif bertambah tetap untuk setiap 1 jam, modelnya adalah gradien m = (y₂ − y₁)/(x₂ − x₁), yaitu tambahan tarif untuk setiap 1 jam.',
+    'm = (11.000 − 5.000)/(5 − 2) = 6.000/3 = 2.000. Artinya, tarif bertambah Rp2.000 setiap 1 jam.',
+    'Tarif parkir 7 jam = tarif 5 jam + (7 − 5) × 2.000 = 11.000 + 4.000 = Rp15.000.',
+    'Uang cukup jika uang ≥ tarif. Ternyata Rp14.000 < Rp15.000. Jadi, uang Ayah tidak cukup; masih kurang Rp1.000.',
+  ],
+  'POST-3': [
+    'Memasangkan koordinat dengan A sebagai titik 1: A(1, 6) → x₁ = 1, y₁ = 6; B(7, 2) → x₂ = 7, y₂ = 2.',
+    'Menghitung selisih dengan urutan yang sama (titik 2 dikurangi titik 1): Δy = y₂ − y₁ = 2 − 6 = −4 dan Δx = x₂ − x₁ = 7 − 1 = 6.',
+    'm = Δy/Δx = −4/6 = −2/3. Jika titik B dihitung lebih dulu, m = (6 − 2)/(1 − 7) = 4/(−6) = −2/3. Hasilnya sama karena urutan pengurangan di atas dan di bawah konsisten.',
+    'Jadi, gradien tali flying fox adalah −2/3. Tanda negatif sesuai dengan tali yang turun dari kiri ke kanan: setiap maju 3 m mendatar, tali turun 2 m.',
+  ],
+  'POST-4': [
+    'Letak kesalahan Rani: urutan pengurangan tidak konsisten. Pada pembilang Rani memakai L − K (2 − 0), tetapi pada penyebut memakai K − L (−6 − 0).',
+    'Δy dengan urutan L − K: Δy = 2 − 0 = 2.',
+    'Δx dengan urutan yang sama (L − K): Δx = 0 − (−6) = 0 + 6 = 6.',
+    'm = Δy/Δx = 2/6 = 1/3.',
+    'Menilai kewajaran: dari K ke L bergerak ke kanan (x: −6 → 0) dan tinggi bertambah (y: 0 → 2). Garis naik dari kiri ke kanan, jadi gradiennya harus positif. Hasil −1/3 tidak masuk akal.',
+    'Saya tidak setuju dengan kesimpulan Rani. Gradien tangga adalah 1/3: tangga naik 1 m untuk setiap 3 m mendatar, bukan turun.',
   ],
 };
 
@@ -99,48 +133,50 @@ const cell = (lines, w, o = {}) =>
 
 // A4 mendatar, margin 2 cm → lebar isi 16838 − 2×1134 = 14570
 const W = [600, 2500, 4000, 5770, 1700];
-const header = new TableRow({
-  tableHeader: true,
-  children: [
-    'No.',
-    'Indikator',
-    'Soal',
-    'Kisi-kisi Jawaban per Tahapan Penyelesaian',
-    'Skor per Tahapan',
-  ].map((h, i) => cell(`**${h}**`, W[i], { fill: GREY, center: true })),
-});
-
-const rows = pre.items.map((it, n) => {
-  const narasi = NARASI[it.id];
-  if (!narasi || narasi.length !== it.rubric.length)
-    throw new Error(
-      `${it.id}: jumlah tahap narasi (${narasi?.length}) ≠ rubrik (${it.rubric.length})`,
-    );
-  const indikatorName = it.indicator.replace(
-    'Employing Mathematical Concepts',
-    'Employing Mathematical Concepts',
-  );
-  return new TableRow({
+const makeHeader = () =>
+  new TableRow({
+    tableHeader: true,
     children: [
-      cell(String(n + 1), W[0], { center: true }),
-      cell(`**${indikatorName}.** ${DESC[it.literacyProcess]}`, W[1]),
-      cell([`**${it.title}.** ${it.stem.join(' ')}`, `**${it.question}**`], W[2]),
-      cell(
-        narasi.map((t, i) => `**Tahap ${i + 1}:** ${t}`),
-        W[3],
-      ),
-      cell(
-        [
-          ...it.rubric.map(
-            (r, i) => `Tahap ${i + 1} = ${r.maxScore}${i === it.rubric.length - 1 ? '.' : ';'}`,
-          ),
-          '**Skor maksimum = 6**',
-        ],
-        W[4],
-      ),
-    ],
+      'No.',
+      'Indikator',
+      'Soal',
+      'Kisi-kisi Jawaban per Tahapan Penyelesaian',
+      'Skor per Tahapan',
+    ].map((h, i) => cell(`**${h}**`, W[i], { fill: GREY, center: true })),
   });
-});
+
+const makeRows = (test) =>
+  test.items.map((it, n) => {
+    const narasi = NARASI[it.id];
+    if (!narasi || narasi.length !== it.rubric.length)
+      throw new Error(
+        `${it.id}: jumlah tahap narasi (${narasi?.length}) ≠ rubrik (${it.rubric.length})`,
+      );
+    const indikatorName = it.indicator.replace(
+      'Employing Mathematical Concepts',
+      'Employing Mathematical Concepts',
+    );
+    return new TableRow({
+      children: [
+        cell(String(n + 1), W[0], { center: true }),
+        cell(`**${indikatorName}.** ${DESC[it.literacyProcess]}`, W[1]),
+        cell([`**${it.title}.** ${it.stem.join(' ')}`, `**${it.question}**`], W[2]),
+        cell(
+          narasi.map((t, i) => `**Tahap ${i + 1}:** ${t}`),
+          W[3],
+        ),
+        cell(
+          [
+            ...it.rubric.map(
+              (r, i) => `Tahap ${i + 1} = ${r.maxScore}${i === it.rubric.length - 1 ? '.' : ';'}`,
+            ),
+            '**Skor maksimum = 6**',
+          ],
+          W[4],
+        ),
+      ],
+    });
+  });
 
 const SW = [5800, 1900];
 const summary = new Table({
@@ -215,7 +251,7 @@ const doc = new Document({
           spacing: { before: 200, after: 120 },
           children: [
             new TextRun({
-              text: 'TABEL 2. SOAL DAN KISI-KISI JAWABAN',
+              text: 'TABEL 2. SOAL DAN KISI-KISI JAWABAN TES AWAL',
               bold: true,
               font: FONT,
               size: 22,
@@ -225,14 +261,32 @@ const doc = new Document({
         new Table({
           width: { size: W.reduce((a, b) => a + b, 0), type: WidthType.DXA },
           columnWidths: W,
-          rows: [header, ...rows],
+          rows: [makeHeader(), ...makeRows(pre)],
+        }),
+        new Paragraph({ children: [new PageBreak()] }),
+        new Paragraph({
+          alignment: AlignmentType.CENTER,
+          spacing: { after: 120 },
+          children: [
+            new TextRun({
+              text: 'TABEL 3. SOAL DAN KISI-KISI JAWABAN TES AKHIR (SOAL PARALEL)',
+              bold: true,
+              font: FONT,
+              size: 22,
+            }),
+          ],
+        }),
+        new Table({
+          width: { size: W.reduce((a, b) => a + b, 0), type: WidthType.DXA },
+          columnWidths: W,
+          rows: [makeHeader(), ...makeRows(post)],
         }),
         new Paragraph({ spacing: { after: 200 }, children: [] }),
         summary,
         new Paragraph({
           spacing: { before: 200 },
           children: runs(
-            '**Catatan:** Soal di atas adalah **Tes Awal** pada aplikasi GRADIKA. Di aplikasi, setiap tahap disajikan sebagai langkah isian atau pilihan bernilai sesuai skor tahap, sehingga skor parsial tetap terjaga dan nilai dihitung otomatis. Tes Akhir memakai soal paralel (indikator dan pola skor sama).',
+            '**Catatan:** Tabel 2 adalah **Tes Awal** dan Tabel 3 adalah **Tes Akhir** pada aplikasi GRADIKA. Soal Tes Akhir paralel dengan Tes Awal: indikator, jumlah tahap, dan skor per tahap sama; konteks dan angka berbeda. Skor maksimum di atas berlaku untuk masing-masing tes. Di aplikasi, setiap tahap disajikan sebagai langkah isian atau pilihan, sehingga skor parsial tetap terjaga dan nilai dihitung otomatis.',
           ),
         }),
       ],
