@@ -15,7 +15,8 @@
     "instrument:docx": "node packages/content/scripts/instrument-docx.cjs . \"Instrumen Pretest-Posttest Literasi Gradien.docx\"",
     "build:lab": "pnpm content:validate && pnpm --filter web build:lab",
     "build:apk": "pnpm content:validate && pnpm --filter web build:app && cd apps/web && npx cap sync android && cd android && gradlew.bat assembleRelease",
-    "forms:docx": "node packages/content/scripts/forms-docx.cjs . ."
+    "forms:docx": "node packages/content/scripts/forms-docx.cjs . .",
+    "kisi:docx": "node packages/content/scripts/kisi-gradika-docx.cjs ."
   },
   "devDependencies": {
     "@eslint/js": "^9.14.0",
