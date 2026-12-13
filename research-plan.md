@@ -52,6 +52,10 @@ Empat indikator, masing-masing satu soal bernilai maksimum 6 (total 24):
 - **Skor & pembahasan untuk siswa** baru muncul setelah Tes Akhir dikumpulkan (keduanya sekaligus), agar kunci Tes Awal tidak memengaruhi Tes Akhir.
 - Skor dikonversi ke skala 0–100: nilai = skor/24 × 100.
 
+> **Validasi kisi-kisi (dosen, berkas `3F_Intan_Anugra_Salsabila_.docx`, diterima 27 Nov 2026):** Soal 1 *Mathematical Reasoning*, Soal 2 *Formulating*, Soal 3 *Employing*, Soal 4 *Interpreting, Applying, and Evaluating* — keempatnya "sudah sesuai indikator"; kisi-kisi jawaban per tahapan dan skor "sudah sesuai". Tidak ada revisi soal.
+>
+> Asisten AI dan efek suara **tidak** aktif di Tes Awal/Akhir, sehingga instrumen tetap sama dengan yang divalidasi.
+
 ## 4. Skala Beban Kognitif (I-3)
 
 - Pertanyaan: "Seberapa berat kamu berpikir untuk soal tadi?" — 1 (sangat ringan) sampai 9 (sangat berat).

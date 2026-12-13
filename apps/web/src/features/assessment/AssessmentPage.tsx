@@ -6,7 +6,9 @@
 // Jawaban tersimpan di IndexedDB setiap diubah (aturan 12); siswa mengunduh berkas jawaban.
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import type { AssessmentSubmission, StudentProfile, TestKind, TestPart } from '@gradika/shared';
+import type { StudentProfile, TestKind, TestPart } from '@gradika/shared';
+import { CloudSendStatus } from '../cloud/CloudSendStatus';
+import { submissionFile } from '../../offline/files';
 import { AppShell } from '../../components/AppShell';
 import { Button } from '../../components/Button';
 import { ContextFigure } from '../../components/ContextFigure';
@@ -21,19 +23,6 @@ import { getProfile } from '../../offline/profile';
 import { StudentProfileForm } from '../settings/StudentProfileForm';
 
 type View = 'loading' | 'code' | 'intro' | 'item' | 'rate' | 'review' | 'done';
-
-export function submissionFile(rec: TestRecord, p: StudentProfile): AssessmentSubmission {
-  return {
-    format: 'gradika-tes-v2',
-    kind: rec.kind,
-    researchCode: p.researchCode,
-    student: { name: p.name, className: p.className, absen: p.absen },
-    answers: rec.answers,
-    loadRatings: rec.loadRatings,
-    startedAt: rec.startedAt,
-    submittedAt: rec.submittedAt ?? new Date().toISOString(),
-  };
-}
 
 const allParts = (kind: TestKind) =>
   assessments[kind].items.flatMap((it) => it.rubric.flatMap((r) => r.parts));
@@ -156,6 +145,7 @@ export function AssessmentPage({ kind }: { kind: TestKind }) {
         )}
         <section className="space-y-2 rounded-card bg-lemon p-4 ring-1 ring-lemon-strong">
           <p className="font-bold">Untuk gurumu</p>
+          <CloudSendStatus />
           <p>Kirim berkas jawaban ke gurumu sesuai petunjuknya.</p>
           {savedCopy && (
             <p className="text-small">

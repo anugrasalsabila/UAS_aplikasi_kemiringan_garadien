@@ -350,7 +350,14 @@ export type EventType =
   | 'stage_changed'
   | 'literacy_phase_completed'
   | 'segment_completed'
-  | 'module_completed';
+  | 'module_completed'
+  // Asisten AI (api.md §6): hanya jenis bantuan & hasil, bukan teks pertanyaan.
+  | 'tutor_opened'
+  | 'tutor_requested'
+  | 'tutor_responded'
+  // Permainan matematika (api.md §6)
+  | 'game_round_completed'
+  | 'game_completed';
 
 export interface AppEvent {
   clientEventId: string;

@@ -19,6 +19,10 @@ GRADIKA dipakai oleh anak berusia 13–14 tahun. Dokumen ini menjelaskan data ap
 | Skor pretest/posttest | Siswa | Penelitian | Server |
 | Nama, email, kata sandi (di-*hash*) | Guru | Akun guru | Server |
 
+| Isi soal latihan, isian siswa, jenis bantuan, pertanyaan bebas (≤ 200 karakter) | Siswa, **hanya bila menekan Asisten AI** | Memberi petunjuk bertahap | Dikirim ke server sekolah/Cloudflare lalu ke penyedia AI (Groq atau Anthropic); **tidak** disimpan GRADIKA. Nama, kelas, absen, dan kode peserta **tidak pernah** ikut (ditolak server). |
+
+| Berkas tes & angket (nama, kelas, absen, kode peserta, jawaban, rating beban) dan catatan belajar (hanya kode peserta) | Siswa, **hanya bila guru mengatur Supabase** | Pengumpulan otomatis tanpa berkas manual | Supabase (server Singapura). Tes & angket hanya bisa dibaca akun guru kelas itu, dan catatan belajar tidak memuat nama. HP siswa tidak bisa membaca data apa pun (lihat §4.2). |
+
 **Tidak dikumpulkan:** email/HP siswa, tanggal lahir, alamat, foto, lokasi, kontak, isi ponsel lain. APK tidak meminta izin kamera, lokasi, mikrofon, atau kontak.
 
 ### 2.1 Berkas yang diunduh dari aplikasi (sebelum server tersedia)
@@ -49,6 +53,22 @@ Berkas dikirim siswa ke guru lewat jalur yang disepakati sekolah. Guru/peneliti 
 | Guru | Siswa di kelasnya sendiri |
 | Peneliti | Data anonim (`researchCode`) dari kelas yang memberi persetujuan |
 
+### 4.1 Asisten AI & penyedia pihak ketiga
+- Asisten AI hanya aktif bila guru mengisi alamat server, dan hanya di latihan.
+- Yang dikirim ke penyedia AI: isi soal, langkah kunci, isian siswa, jenis bantuan, dan pertanyaan bebas. Email/nomor HP yang terketik otomatis disamarkan.
+- **Google Gemini tidak dipakai**: syaratnya melarang aplikasi yang kemungkinan dipakai anak di bawah 18 tahun.
+- **Groq (gratis)**: syarat layanan untuk pengguna anak belum tegas; minta persetujuan dosen/sekolah sebelum dipakai siswa. Alternatif: Claude (Anthropic, berbayar) cukup dengan mengubah `AI_PROVIDER`.
+- Tambahkan kalimat berikut pada surat persetujuan bila Asisten AI dipakai: *"Bila siswa menekan tombol Asisten AI, isi soal dan jawabannya (tanpa nama) dikirim ke layanan AI untuk mendapat petunjuk."*
+
+### 4.2 Supabase (pengumpulan data online)
+- Dipakai hanya bila guru mengisi alamat Supabase (deployment.md §7). Bila tidak, tidak ada data yang dikirim ke mana pun.
+- **Keputusan pemilik proyek (10 Des 2026):** nama, kelas, dan absen **ikut** diunggah bersama berkas tes/angket agar guru langsung melihat rekap bernama. Catatan belajar tetap hanya memakai kode peserta.
+- Lokasi server: Singapura (Supabase/AWS). Koneksi HTTPS.
+- Akses: HP siswa hanya bisa **menambah** data, tidak bisa membaca. Akun guru hanya bisa membaca kelas yang terdaftar untuk akunnya (Row Level Security). Pendaftaran akun baru dimatikan.
+- Ekspor untuk skripsi tetap memakai berkas **anonim**.
+- Penghapusan: tombol **Hapus semua data kelas di Supabase** di Halaman guru. Lakukan paling lambat sesuai §3, atau hapus seluruh proyek Supabase setelah penelitian selesai.
+- Tambahkan kalimat berikut pada surat persetujuan bila Supabase dipakai: *"Jawaban tes dan angket beserta nama, kelas, dan nomor absen anak saya disimpan sementara di layanan penyimpanan daring (Supabase) yang hanya dapat dibuka oleh guru/peneliti, dan dihapus setelah penelitian selesai."*
+
 ## 5. Templat Surat Persetujuan Orang Tua/Wali
 
 > **SURAT PERSETUJUAN ORANG TUA/WALI**
@@ -62,7 +82,7 @@ Berkas dikirim siswa ke guru lewat jalur yang disepakati sekolah. Guru/peneliti 
 > Saya memahami bahwa:
 > 1. Anak saya akan memakai aplikasi GRADIKA dan mengerjakan tes matematika.
 > 2. Aplikasi mencatat nama, kelas, dan nomor absen anak saya agar guru mengenali jawabannya; aplikasi tidak meminta email, nomor HP, foto, atau lokasi.
-> 3. Hasil penelitian hanya memakai kode, bukan nama anak saya.
+> 3. Hasil penelitian hanya memakai kode, bukan nama anak saya. *(Bila Supabase dipakai, tambahkan kalimat di §4.2.)*
 > 4. Keikutsertaan bersifat sukarela dan tidak memengaruhi nilai rapor.
 > 5. Anak saya boleh berhenti kapan saja, dan datanya dapat dihapus atas permintaan.
 >

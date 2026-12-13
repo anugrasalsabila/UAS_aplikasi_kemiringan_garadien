@@ -83,7 +83,9 @@ Setiap pertemuan ± 2 × 40 menit. Tidak ada batas waktu di aplikasi; siswa yang
 
 - **Di HP:** tombol membuka lembar *Bagikan* → pilih WhatsApp (ke nomor guru), Bluetooth, atau Google Drive.
 - **Di lab:** berkas tersimpan di folder **Unduhan** komputer → kumpulkan dengan flashdisk.
-- Berkas berisi **kode peserta**, jawaban, dan rating beban — tanpa nama.
+- Berkas tes & angket berisi nama, kelas, absen, kode peserta, jawaban, dan rating beban. Catatan belajar hanya berisi kode peserta.
+
+**Lebih mudah: kirim otomatis lewat Supabase (perlu internet).** Bila Supabase sudah diatur ([deployment.md](deployment.md) §7), siswa **tidak perlu mengirim berkas**. Setelah menekan *Kumpulkan*, layar menampilkan "✓ Sudah terkirim otomatis ke gurumu". Bila HP offline, muncul "akan terkirim otomatis saat ada internet", dan jawaban tetap aman di HP. Guru mengambil semuanya di Halaman guru → **1b** → **Ambil jawaban & angket**. Tombol kirim berkas tetap ada sebagai cadangan.
 
 ## 6. Melihat Hasil
 
@@ -104,6 +106,13 @@ Setiap pertemuan ± 2 × 40 menit. Tidak ada batas waktu di aplikasi; siswa yang
 | Jawaban tes sudah dikumpulkan tetapi ingin diubah | Tidak bisa (disengaja). Catat di buku guru. |
 | Berkas lab tidak tersimpan | Gunakan Chrome/Edge; cek folder Unduhan. Jangan membuka berkas dari dalam ZIP. |
 | HP siswa rusak di tengah penelitian | Siswa memakai HP lain dengan kode yang sama; tes yang belum dikumpulkan harus diulang. |
+
+## 7a. Suara & Asisten AI (opsional)
+- **Suara**: efek pendek saat latihan benar/salah/selesai, dan tombol 🔊 Dengarkan. Tidak ada musik dan tidak berbunyi sendiri. Siswa bisa mematikannya di Pengaturan → Suara. Di lab, siapkan headset atau minta volume kecil.
+- **Asisten AI**: hanya di latihan (tidak di Tes Awal/Akhir). Siswa memilih "Aku bingung mulai dari mana", "Cek langkahku", atau "Beri contoh serupa". Asisten tidak menyebut jawaban akhir; maksimal 5 pertanyaan per soal.
+- **Permainan** (peta belajar → 🎮): Tebak Tanda terbuka setelah M2, Cocokkan Gradien setelah M3. Cocok untuk siswa yang selesai lebih cepat.
+- **Progres belajarku** (peta belajar → 📈): siswa melihat modul, latihan, dan 4 indikator literasinya sendiri.
+- Cara menyalakan: jalankan server (deployment.md §6), lalu Halaman guru → 5. Asisten AI → isi alamat → Simpan & cek. Bila tidak ada internet, siswa tetap bisa belajar dengan Petunjuk.
 
 ## 8. Privasi
 

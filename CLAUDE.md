@@ -10,4 +10,5 @@ Catatan tambahan untuk Claude Code:
 - Angket siswa: `packages/content/surveys/angket-siswa.json` (aplikasi `/angket`, mesin `engine/survey.ts`); instrumen kertas & lembar validasi: `surveys/instrumen-kertas.json` → `pnpm forms:docx`.
 - APK rilis ditandatangani `C:\Users\HOME\GRADIKA-kunci\gradika-rilis.jks` lewat `apps/web/android/keystore.properties` (tidak ikut Git). Jangan pernah membuat kunci baru untuk pembaruan — pakai kunci yang sama.
 - Kerangka: `apps/web` (semua modul M0–M5; M0, M1, M3 lewat `features/lesson/ModuleLessonPage.tsx`; latihan memakai `features/practice/PracticeSession.tsx`; tes `features/assessment/`; akses `features/access/` + `access.ts`), `apps/api` (baru `/v1/health`), `packages/content`, `packages/shared`. Prisma/database belum dipasang.
+- Supabase (opsional, pengumpulan data online): skema `supabase/migrations/`, klien `apps/web/src/cloud/` (REST mini, tanpa supabase-js), Halaman guru bagian 1b. Panduan pasang: [deployment.md](deployment.md) §7. Skema berubah → buat berkas migrasi baru, jangan ubah yang lama.
 - pnpm 12 memakai `allowBuilds` di `pnpm-workspace.yaml` untuk mengizinkan skrip instalasi paket.

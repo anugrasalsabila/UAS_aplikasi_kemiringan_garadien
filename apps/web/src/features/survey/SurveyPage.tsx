@@ -3,7 +3,7 @@
 // Jawaban disimpan di tabel settings (ikut cadangan otomatis, aturan 12a).
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import type { StudentProfile, SurveySubmission } from '@gradika/shared';
+import type { StudentProfile } from '@gradika/shared';
 import { AppShell } from '../../components/AppShell';
 import { Button } from '../../components/Button';
 import { Mascot } from '../../components/Mascot';
@@ -11,30 +11,13 @@ import { studentSurvey as survey } from '../../content';
 import { downloadFile } from '../../download';
 import { saveCopyToDocuments, writeBackup } from '../../offline/backup';
 import { db, getSetting, logEvent, setSetting } from '../../offline/db';
+import { surveyFile, type SurveyState } from '../../offline/files';
 import { getProfile } from '../../offline/profile';
-
-interface SurveyState {
-  likert: Record<string, number>;
-  load: Record<string, number>;
-  index: number;
-  startedAt: string;
-  submittedAt?: string;
-}
+import { CloudSendStatus } from '../cloud/CloudSendStatus';
 
 type Screen =
   | { kind: 'likert'; id: string; text: string; aspect: string }
   | { kind: 'load'; id: string; text: string };
-
-export function surveyFile(s: SurveyState, p: StudentProfile): SurveySubmission {
-  return {
-    format: 'gradika-angket-v1',
-    researchCode: p.researchCode,
-    student: { name: p.name, className: p.className, absen: p.absen },
-    likert: s.likert,
-    load: s.load,
-    submittedAt: s.submittedAt ?? new Date().toISOString(),
-  };
-}
 
 export function SurveyPage() {
   const screens = useMemo<Screen[]>(
@@ -101,6 +84,7 @@ export function SurveyPage() {
         {savedCopy && (
           <p className="text-small">✓ Salinan tersimpan di HP: folder Documents/GRADIKA.</p>
         )}
+        <CloudSendStatus />
         <Button onClick={send}>📤 Kirim berkas angket ke guru</Button>
         <Link to="/" className="text-center text-primary underline">
           Kembali ke peta belajar

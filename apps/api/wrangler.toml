@@ -1,0 +1,11 @@
+# Server online Asisten AI GRADIKA di Cloudflare Workers (paket gratis).
+# Langkah lengkap: deployment.md §6.2. API KEY TIDAK ditulis di sini — pakai:
+#   npx wrangler secret put GROQ_API_KEY
+name = "gradika-api"
+main = "src/worker.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+AI_PROVIDER = "groq"
+TUTOR_RATE_PER_MIN = "60"

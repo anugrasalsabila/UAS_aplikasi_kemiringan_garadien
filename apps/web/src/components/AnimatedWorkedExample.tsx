@@ -8,6 +8,7 @@ import type { WorkedExampleStep } from '@gradika/shared';
 import { useTimeline } from '../hooks/useTimeline';
 import { CoordinatePlane } from './CoordinatePlane';
 import { PlaybackControls } from './PlaybackControls';
+import { SpeakButton } from './SpeakButton';
 import { TwoPane } from './TwoPane';
 
 interface Props {
@@ -65,6 +66,7 @@ export function AnimatedWorkedExample({ step, onDone }: Props) {
               </li>
             ))}
           </ol>
+          <SpeakButton text={step.lines[state.stepIndex] ?? ''} />
           <div className="flex-1" />
           <PlaybackControls
             stepIndex={state.stepIndex}

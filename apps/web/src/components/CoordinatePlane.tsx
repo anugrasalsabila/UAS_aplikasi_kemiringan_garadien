@@ -43,7 +43,7 @@ export function CoordinatePlane({
   p1,
   p2,
   onChange,
-  range = 6,
+  range: baseRange = 6,
   showDelta = true,
   hideCoordinates = false,
   hideDeltaValues = false,
@@ -60,6 +60,12 @@ export function CoordinatePlane({
 }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
   const [dragging, setDragging] = useState<0 | 1 | null>(null);
+  // Grafik yang tidak bisa digeser melebar otomatis bila ada titik di luar kisi (mis. B(2, −7)),
+  // agar kedua titik selalu terlihat. Grafik interaktif tetap memakai kisi tetap.
+  const fixed = !draggable && !onChange && !onPlaneTap;
+  const range = fixed
+    ? Math.max(baseRange, Math.ceil(Math.max(...p1.map(Math.abs), ...p2.map(Math.abs))) + 1)
+    : baseRange;
   const unit = SIZE / (range * 2 + 1);
   const toPx = ([x, y]: Point): [number, number] => [SIZE / 2 + x * unit, SIZE / 2 - y * unit];
 

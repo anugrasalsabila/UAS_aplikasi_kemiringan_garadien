@@ -10,6 +10,8 @@ import { applyBackup, buildBackup, isBackup, writeBackup } from '../../offline/b
 import { db } from '../../offline/db';
 import { getProfile } from '../../offline/profile';
 import { reduceMotionPref, setReduceMotionPref } from '../../prefs';
+import { CloudSendStatus } from '../cloud/CloudSendStatus';
+import { SoundSettings } from './SoundSettings';
 import { StudentProfileForm } from './StudentProfileForm';
 
 export function SettingsPage() {
@@ -110,6 +112,8 @@ export function SettingsPage() {
         )}
       </section>
 
+      <SoundSettings />
+
       <section className="space-y-2">
         <h2 className="text-h2">Tampilan</h2>
         <label className="flex min-h-touch items-center justify-between gap-3 rounded-card bg-surface p-4 ring-1 ring-mint-strong">
@@ -141,6 +145,7 @@ export function SettingsPage() {
 
       <section className="space-y-2">
         <h2 className="text-h2">Untuk guru</h2>
+        <CloudSendStatus autoSend={false} />
         <Button
           variant="secondary"
           className="w-full"

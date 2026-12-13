@@ -16,7 +16,9 @@
     "build:lab": "pnpm content:validate && pnpm --filter web build:lab",
     "build:apk": "pnpm content:validate && pnpm --filter web build:app && cd apps/web && npx cap sync android && cd android && gradlew.bat assembleRelease",
     "forms:docx": "node packages/content/scripts/forms-docx.cjs . .",
-    "kisi:docx": "node packages/content/scripts/kisi-gradika-docx.cjs ."
+    "kisi:docx": "node packages/content/scripts/kisi-gradika-docx.cjs .",
+    "tutor:server": "pnpm --filter api start",
+    "tutor:deploy": "cd apps/api && npx wrangler deploy"
   },
   "devDependencies": {
     "@eslint/js": "^9.14.0",

@@ -2,6 +2,35 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/). Versi dokumen/aplikasi memakai `MAJOR.MINOR.PATCH`.
 
+## [Belum dirilis]
+
+### Ditambahkan
+- **Supabase (pengumpulan data online, opsional):** jawaban Tes Awal/Akhir, angket, dan catatan belajar terkirim otomatis saat HP online (dicoba saat dibuka, saat online lagi, tiap 5 menit, dan setelah *Kumpulkan*). Halaman guru → **1b**: sambungan perangkat, masuk akun guru, buat kelas, ambil jawaban & angket ke tabel Hasil, unduh catatan belajar kelas (CSV anonim), dan hapus data kelas. Status "terkirim" di layar selesai tes/angket dan di Pengaturan.
+- `supabase/migrations/20261210000000_gradika_awal.sql`: tabel, Row Level Security, dan fungsi `gradika_upload`, `gradika_check_class`, `gradika_create_class`, `gradika_delete_class_data`.
+- `apps/web/.env.example` (`VITE_SUPABASE_URL`, `VITE_SUPABASE_KEY`, `VITE_CLASS_CODE`).
+- Versi link (web) disamakan dengan APK: ikon layar utama = ikon adaptif APK (`public/icon-192.png`, `icon-512.png`); tombol 📤 Kirim berkas di browser HP membuka lembar **Bagikan** (Web Share API) seperti APK, dengan cadangan unduhan biasa.
+- APK & versi lab dibuat ulang dari kode yang sama (11 Des 2026, kunci rilis yang sama). Versi lama disimpan sebagai `rilis/GRADIKA-2026-11-27.apk` dan `rilis/GRADIKA-lab-2026-11-27.html`.
+
+### Diubah
+- Isi berkas tes/angket dipindah ke `offline/files.ts` (dipakai unduhan & unggahan).
+- deployment.md §7, api.md §9b, architecture.md ADR-8 & §13, privacy.md §2 & §4.2, panduan-guru.md §5, agents.md §4, task.md T-081.
+
+## [1.1.0] — 2026-11-27
+
+### Ditambahkan
+- **Asisten AI** di latihan: bantuan bertahap (mulai → cek langkah → contoh serupa), tanpa jawaban akhir, maks. 5 per soal; server laptop (`pnpm tutor:server`) dan Cloudflare Worker (`pnpm tutor:deploy`); penyedia Groq (gratis) atau Claude lewat `.env`; halaman guru untuk alamat server & cek sambungan.
+- **Suara**: efek pendek benar/salah/selesai (Web Audio) dan narasi 🔊 Dengarkan (Web Speech / TTS Android); Pengaturan → Suara (efek, narasi, volume, kecepatan).
+- Event `tutor_opened`, `tutor_requested`, `tutor_responded`.
+- **Permainan matematika**: Tebak Tanda (garis baru acak) & Cocokkan Gradien (letakkan titik B), 5 ronde, tanpa waktu/peringkat.
+- **Progres belajarku**: modul, latihan, 4 indikator literasi matematis, permainan; skor tes tetap setelah Tes Akhir.
+- Pemetaan fitur → IL/EL/GL (prd.md §5.1a).
+
+### Diperbaiki
+- Titik B(2, −7) (M4 soal 1) dan (4, 8) (contoh M4) sebelumnya berada di luar grafik; grafik kini melebar otomatis.
+
+### Diubah
+- agents.md aturan 7 & 12, prd.md §9, api.md §9a, privacy.md §4.1, deployment.md §6, panduan-guru.md §7a, research-plan.md (catatan validasi kisi-kisi dosen).
+
 ## [1.0.0] — 2026-11-14
 
 ### Ditambahkan

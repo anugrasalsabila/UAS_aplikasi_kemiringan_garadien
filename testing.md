@@ -34,6 +34,9 @@ Pengujian dilakukan pada dua lapis: **uji teknis** (apakah aplikasi bekerja bena
 - Mode kurangi gerak → frame statis berurutan dengan kendali yang sama.
 - Setiap aksi menghasilkan satu event `playback_control` di antrean IndexedDB.
 
+### 1.x Uji tampilan otomatis (27 Nov 2026)
+Versi lab dibuka di Chrome (Playwright) pada 360 × 640 dan 1280 × 800: masuk → data diri → peta belajar, permainan (kedua jenis), latihan M4 + Asisten AI (server asli tanpa API KEY → pesan "belum diatur"; server tiruan → balasan tampil; server mati → "tidak tersambung"), progres, dan pengaturan suara. Tanpa galat halaman.
+
 ## 2. Uji Perangkat
 
 | Perangkat | Syarat lulus |

@@ -10,6 +10,10 @@ import { SettingsPage } from './features/settings/SettingsPage';
 import { ResearcherPage } from './features/researcher/ResearcherPage';
 import { AccessGate } from './features/access/AccessGate';
 import { SurveyPage } from './features/survey/SurveyPage';
+import { GameHubPage } from './features/game/GameHubPage';
+import { SignGame } from './features/game/SignGame';
+import { SlopeMatchGame } from './features/game/SlopeMatchGame';
+import { ProgressPage } from './features/progress/ProgressPage';
 
 export function App() {
   return (
@@ -43,6 +47,10 @@ function StudentRoutes() {
       <Route path="/hasil" element={<ResultsPage />} />
       <Route path="/angket" element={<SurveyPage />} />
       <Route path="/pengaturan" element={<SettingsPage />} />
+      <Route path="/permainan" element={<GameHubPage />} />
+      <Route path="/permainan/tanda" element={<SignGame />} />
+      <Route path="/permainan/gradien" element={<SlopeMatchGame />} />
+      <Route path="/progres" element={<ProgressPage />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

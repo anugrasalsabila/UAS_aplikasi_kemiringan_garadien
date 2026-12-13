@@ -22,6 +22,7 @@ Aturan ini berasal dari temuan wawancara dan prinsip pengelolaan beban kognitif.
 6. **Label menempel pada objek.** Jangan menambahkan legenda terpisah untuk grafik.
 7. **Animasi hanya untuk menunjukkan arah atau perubahan.** Tidak ada musik latar, animasi hiasan, konfeti, maskot, atau gambar yang tidak membantu memahami. Setiap animasi punya versi "kurangi gerak".
    **Maskot "Gradi" & hiasan pastel** (keputusan pemilik proyek, 14 Nov 2026): gambar **diam**, tanpa suara, **hanya** di layar non-belajar (masuk, data diri, peta belajar, layar selesai, skor, angket selesai) dan di latar tepi layar lebar. **Tidak boleh** di layar materi, latihan, atau soal tes.
+   **Suara** (keputusan pemilik proyek, 27 Nov 2026: "asal tidak berlebihan dan tidak mengganggu konsentrasi siswa"): hanya (a) efek suara pendek benar/salah/selesai (≤ 0,5 detik, nada lembut, bisa dimatikan) di **latihan**, dan (b) narasi teks lewat tombol 🔊 "Dengarkan" yang **tidak pernah diputar otomatis**. Tidak ada musik latar. Tidak ada bunyi sebelum interaksi pertama siswa. Tidak ada suara benar/salah atau narasi di Tes Awal/Akhir (instrumen tidak berubah). Pengaturan di Pengaturan → Suara.
    **Gambar 3D** hanya untuk ilustrasi konteks (ramp, atap, tangga, tali) memakai `Object3D` — proyeksi miring dengan sisi depan tanpa distorsi agar naik : mendatar tetap benar. **Bidang koordinat dan grafik tetap 2D.**
 8. **Umpan balik salah menunjukkan letak kesalahan (TW-7):** sebut langkah yang keliru dan satu langkah perbaikan, bukan sekadar "Salah".
 9. **Tanpa tekanan waktu & perbandingan sosial**: tidak ada penghitung waktu mundur, papan peringkat, atau "temanmu sudah selesai".
@@ -29,6 +30,7 @@ Aturan ini berasal dari temuan wawancara dan prinsip pengelolaan beban kognitif.
 11. **Data anak:** identitas siswa **hanya** nama lengkap, kelas, dan nomor absen (keputusan pemilik proyek, 14 Nov 2026) — jangan menambah email, nomor HP, foto, lokasi, atau identitas lain. Ekspor **penelitian** hanya memakai `researchCode` (anonim); nama hanya di berkas/rekap untuk guru.
 12a. **Jawaban tidak boleh hilang:** setiap perubahan tes/progres/data diri harus tertangkap cadangan otomatis (`offline/backup.ts`). Jangan menulis data siswa di luar tabel Dexie yang dicadangkan.
 12. **Offline-first:** setiap aksi siswa yang penting tersimpan di IndexedDB terlebih dahulu, baru disinkronkan. Jangan membuat fitur siswa yang gagal saat offline.
+   **Pengecualian: Asisten AI** (keputusan pemilik proyek, 27 Nov 2026) boleh memerlukan jaringan karena fitur tambahan: saat offline/tidak tersambung tampil pesan ramah dan siswa tetap memakai 3 Petunjuk. Asisten AI **hanya** di latihan (tidak di Tes Awal/Akhir), memberi bantuan bertahap tanpa menyebut jawaban akhir, dan **hanya** menerima isi soal & isian siswa — tanpa nama, kelas, absen, atau kode peserta (skema `.strict()` di server). API KEY **hanya** di server (`apps/api/.env` atau secret Cloudflare), tidak pernah di aplikasi/Git.
 13. **Bahasa:** semua teks yang dilihat pengguna dalam Bahasa Indonesia sederhana, menyapa siswa dengan "kamu". Kode, nama variabel, dan komentar teknis boleh berbahasa Inggris.
 14. **Tes:** skor & pembahasan Tes Awal dan Tes Akhir hanya ditampilkan setelah Tes Akhir dikumpulkan. Jangan menampilkan kunci Tes Awal lebih awal (data N-gain jadi tidak sahih).
 15. **Ringan untuk semua HP:** target build `es2017`/Chrome 61, tanpa efek blur/bayangan berat, tanpa pustaka besar baru, tanpa API web modern tanpa cadangan (contoh: `crypto.randomUUID` → `uuid()`).
@@ -61,8 +63,14 @@ Sebelum menyatakan pekerjaan selesai, jalankan: `pnpm lint && pnpm test && pnpm 
 | `apps/web/src/components/PlaybackControls/` | Jeda / Ulangi / Lanjut | Dipakai semua penjelasan bertahap & animasi (Aturan 3). |
 | `apps/web/src/features/` | Fitur per domain (`steepness/`, `direction/`, `two-point/`, `lesson/`, …) | Satu folder per fitur. |
 | `apps/web/src/offline/` | Dexie & antrean sinkronisasi | Jangan memanggil API langsung dari fitur siswa; tulis event ke antrean. |
+| `apps/web/src/cloud/`, `features/cloud/`, `supabase/migrations/` | Unggahan ke Supabase (klien REST mini, tanpa supabase-js) & halaman guru 1b | HP siswa hanya memanggil `gradika_upload`/`gradika_check_class`; jangan memberi `anon` hak tabel. Kunci di aplikasi **hanya** publishable/anon, tidak pernah secret/service_role. Perubahan skema = berkas migrasi baru + api.md §9b. |
 | `apps/web/android/` | Proyek Android Capacitor (potret, ikon, layar pembuka) | Jangan menambah izin Android (lokasi, kamera, kontak). Setelah build `app`, jalankan `npx cap sync android`. |
 | `apps/web/src/access.ts` | Kata sandi siswa & PIN guru | Pengatur alur kelas, bukan pengaman data. |
+| `apps/api/src/tutor/` | Asisten AI: skema, instruksi model, penyedia (Groq/Claude), inti bersama | Dipakai server laptop (`app.ts`) **dan** Cloudflare Worker (`worker.ts`). Wajib uji (`tutor.test.ts`); jangan pernah memanggil AI tanpa API KEY asli (tidak ada koneksi palsu). |
+| `apps/web/src/audio/` | Efek suara (Web Audio) & narasi (Web Speech / plugin TTS) | Tanpa berkas suara, tanpa musik. Tidak berbunyi sebelum interaksi pertama. |
+| `apps/web/src/features/game/`, `engine/game.ts` | Permainan Tebak Tanda & Cocokkan Gradien | Ronde dibangkitkan fungsi murni berbenih (diuji 200 benih). Tanpa waktu, tanpa peringkat, 5 ronde. |
+| `apps/web/src/features/progress/`, `engine/progress.ts` | Halaman Progres | **Jangan** menghitung `format: 'assessment'` (aturan 14). |
+| `apps/web/src/features/tutor/` | Panel Asisten AI, klien, pengaturan guru | Hanya di `PracticeSession`; jangan dipasang di `features/assessment/`. |
 | `apps/api/src/routes/` | Endpoint REST | Harus sesuai [api.md](api.md). Bila API berubah, perbarui api.md di commit yang sama. |
 | `packages/content/` | Modul, soal, `misconceptions.json`, skema | Konten, bukan kode. |
 | `packages/shared/` | Tipe bersama | Sumber tunggal tipe `Item`, `Attempt`, `Event`. |

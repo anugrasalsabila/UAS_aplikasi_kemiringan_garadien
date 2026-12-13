@@ -7,6 +7,7 @@ import { TwoPane } from '../../components/TwoPane';
 import { format } from '../../engine/fraction';
 import { delta, slope } from '../../engine/geometry';
 import { latticePointsOnLine, snapToLine } from '../../engine/lattice';
+import { SpeakButton } from '../../components/SpeakButton';
 
 interface Props {
   step: ExploreStep;
@@ -54,6 +55,7 @@ export function LineExplorer({ step, onDone }: Props) {
               ? step.text
               : `Titik berpindah, Δy dan Δx berubah. Gradiennya tetap ${format(slope(p1, p2))}.`}
           </p>
+          <SpeakButton text={step.text} />
           <div className="flex-1" />
           <Button onClick={onDone} disabled={moves < 2}>
             {moves < 2 ? 'Coba geser 2 kali dulu' : 'Lanjut ke latihan →'}

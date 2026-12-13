@@ -19,7 +19,7 @@ export default defineConfig(({ mode }) => ({
       ? [
           VitePWA({
             registerType: 'autoUpdate',
-            includeAssets: ['favicon.svg'],
+            includeAssets: ['favicon.svg', 'icon-192.png', 'icon-512.png'],
             manifest: {
               name: 'GRADIKA — Belajar Kemiringan Garis',
               short_name: 'GRADIKA',
@@ -30,9 +30,16 @@ export default defineConfig(({ mode }) => ({
               display: 'standalone',
               orientation: 'portrait',
               start_url: './',
-              icons: [{ src: 'favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
+              // Ikon sama dengan ikon adaptif APK (android/.../drawable/ic_gradika_foreground.xml
+              // di atas latar #DCF2E1), sehingga ikon di layar utama HP tidak berbeda.
+              icons: [
+                { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+                { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+                { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+                { src: 'favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
+              ],
             },
-            workbox: { globPatterns: ['**/*.{js,css,html,svg,json,woff2}'] },
+            workbox: { globPatterns: ['**/*.{js,css,html,svg,png,json,woff2}'] },
           }),
         ]
       : []),

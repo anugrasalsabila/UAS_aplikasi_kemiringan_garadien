@@ -83,7 +83,7 @@ Perkiraan total: ±14 minggu (sesuaikan dengan jadwal skripsi).
 
 ### Offline & Android (P0)
 - [x] **T-080** Dexie: progres & antrean event. *(+ tabel settings, tests, submissions, scores)*
-- [ ] **T-081** Sinkronisasi otomatis + coba ulang bertahap.
+- [x] **T-081** Sinkronisasi otomatis + coba ulang bertahap. *(10 Des 2026: ke Supabase — `cloud/sync.ts`, `supabase/migrations/`; api.md §9b. Perlu uji dengan proyek Supabase sungguhan & HP nyata.)*
 - [x] **T-082** Service Worker: cache aplikasi & konten; lencana offline.
 - [ ] **T-083** Uji: matikan jaringan di tengah latihan → tidak ada jawaban/aksi tempo yang hilang.
 - [x] **T-084** APK offline dengan Capacitor (Android 5.1+, potret, ikon GRADIKA, ekspor lewat Bagikan) + versi lab satu berkas HTML. *(Uji instal di ponsel RAM 1–2 GB masih perlu dilakukan.)*

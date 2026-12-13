@@ -25,6 +25,11 @@ import { direction, signOf } from '../../engine/geometry';
 import { gradeSlopeAnswer, type GradeResult } from '../../engine/grader';
 import { logEvent } from '../../offline/db';
 import { TwoPointGuide, type GuideValues } from '../two-point/TwoPointGuide';
+import { playSfx } from '../../audio/sfx';
+import { SpeakButton } from '../../components/SpeakButton';
+import { tutorUrlPref } from '../../prefs';
+import { TutorPanel } from '../tutor/TutorPanel';
+import { tutorItem } from '../tutor/tutorRequest';
 
 export const MAX_ITEMS = 5;
 const MAX_ATTEMPTS = 3;
@@ -228,6 +233,7 @@ export function PracticeSession({
       durationMs: Date.now() - startedAt,
     });
     // Rating diminta sekali per soal, setelah menjawab dan sebelum umpan balik.
+    if (rated) playSfx(r.status === 'correct' ? 'benar' : 'salah');
     setPhase(rated ? 'feedback' : 'rate');
   };
 
@@ -247,12 +253,14 @@ export function PracticeSession({
         reason: t.reason,
       });
     setConcept(t.state);
+    playSfx(result?.status === 'correct' ? 'benar' : 'salah');
     setPhase('feedback');
   };
 
   const nextItem = () => {
     if (itemIndex + 1 >= items.length) {
       logEvent('segment_completed', { moduleId, segmentId });
+      playSfx('selesai');
       setPhase('done');
     } else resetItem(itemIndex + 1);
   };
@@ -300,7 +308,10 @@ export function PracticeSession({
       <TwoPane
         left={
           <>
-            <p className="text-body font-bold">{item.stem}</p>
+            <div className="flex items-start justify-between gap-2">
+              <p className="text-body font-bold">{item.stem}</p>
+              <SpeakButton text={item.stem} className="shrink-0" />
+            </div>
 
             <AnswerPanel
               item={item}
@@ -346,6 +357,7 @@ export function PracticeSession({
                 >
                   <p className="text-h2 text-success">✓ Benar!</p>
                   <p className="mt-1">{correctReason(item)}</p>
+                  <SpeakButton text={`Benar! ${correctReason(item)}`} />
                 </section>
                 <Button onClick={nextItem}>Soal berikutnya →</Button>
               </>
@@ -381,11 +393,55 @@ export function PracticeSession({
                 <Button onClick={nextItem}>Lanjut ke soal berikutnya →</Button>
               </>
             )}
+
+            {tutorUrlPref() && (
+              <TutorPanel
+                key={item.id}
+                item={tutorItem(item)}
+                student={{
+                  answer: answerSummary(item, answer),
+                  attemptNo: attempt,
+                  hintsOpened,
+                  ...(result?.status === 'wrong' && result.misconceptionId
+                    ? { misconception: getMisconception(result.misconceptionId)?.feedback }
+                    : {}),
+                  ...(result?.status === 'wrong' && result.wrongStepIndex !== null
+                    ? { wrongStep: item.solutionSteps?.[result.wrongStepIndex] }
+                    : {}),
+                }}
+                hidden={!(answering || (phase === 'feedback' && !correct && !outOfAttempts))}
+              />
+            )}
           </>
         }
       />
     </AppShell>
   );
+}
+
+/** Ringkasan isian siswa untuk Asisten AI (tanpa identitas). */
+function answerSummary(item: PracticeItem, a: Answer): string {
+  const v = (x: string) => (x.trim() ? x.trim() : '?');
+  switch (item.format) {
+    case 'drag_point':
+      return a.point ? `titik P di (${minus(a.point[0])}, ${minus(a.point[1])})` : '';
+    case 'integer':
+      return a.integer.trim();
+    case 'classify_sign':
+      return Object.entries(a.placements)
+        .map(([id, bin]) => `garis ${id}: ${bin}`)
+        .join(', ');
+    case 'compare_steepness': {
+      const reason = a.compareReason === null ? null : item.compare?.reasons[a.compareReason];
+      return a.compareLine
+        ? `pilih ${a.compareLine}${reason ? `, alasan: ${reason.text}` : ''}`
+        : '';
+    }
+    default:
+      return a.slope.dy || a.slope.dx || a.slope.m
+        ? `Δy = ${v(a.slope.dy)}, Δx = ${v(a.slope.dx)}, m = ${v(a.slope.m)}`
+        : '';
+  }
 }
 
 function answerPayload(item: PracticeItem, a: Answer) {

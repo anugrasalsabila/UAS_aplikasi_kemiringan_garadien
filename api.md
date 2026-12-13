@@ -224,6 +224,11 @@ Mengirim batch event (maksimal 100) dari antrean IndexedDB.
 | `literacy_phase_completed` | `taskId`, `phase` (`understand`/`formulate`/`employ`/`interpret`), `correct` (benar pada percobaan pertama), `attempts`, `revealed` (jawaban ditunjukkan setelah 2× salah), `literacyProcess`, `durationMs` | Literasi per proses | TP5, TP6 |
 | `segment_completed` | `moduleId`, `segmentId` | Kemajuan | K4 |
 | `module_completed` | `moduleId` | Kemajuan | K4 |
+| `tutor_opened` | `itemId` | Minat memakai Asisten AI | TW-7 |
+| `tutor_requested` | `itemId`, `helpKind` (`mulai`/`cek`/`contoh`/`tanya`), `askNo` | Jenis bantuan yang dibutuhkan (teks pertanyaan **tidak** dicatat) | TW-7, TW-4 |
+| `game_round_completed` | `game` (`tanda`/`gradien`), `seed`, `round`, `correct` (benar pertama kali), `attempts`, `answer`/`key` atau `target`/`point`/`reason` | Penguasaan tanda & penyusunan Δy/Δx | TW-3, TW-2 |
+| `game_completed` | `game`, `seed`, `firstTry`, `total` | Ringkasan permainan | — |
+| `tutor_responded` | `itemId`, `helpKind`, `ok`, `code` (bila gagal), `level` (1–3), `replyWords` | Keberhasilan & tingkat bantuan | TW-7 |
 
 Catatan:
 - `format` pada `attempt_submitted` ∈ `graph`, `two_point`, `classify_sign`, `drag_point`, `integer`, `faded_example`, `literacy_phase` (sudah dipakai); `choice`, `compare_steepness` (direncanakan).
@@ -335,6 +340,54 @@ S-7F3K,40,75,0.58,4.2,12,6,4,5,5,4,0.61
 Rumus yang dipakai server:
 - `nGain = (posttest − pretest) / (100 − pretest)`
 - `efficiency = (z(posttest) − z(avgLoad)) / √2` (z dihitung dalam kelas)
+
+## 9a. Asisten AI (sudah berjalan — server laptop & Cloudflare Worker)
+
+Satu kode inti (`apps/api/src/tutor/core.ts`) dipakai dua server: laptop guru (`pnpm tutor:server`, Fastify) dan online (`pnpm tutor:deploy`, Cloudflare Workers). Tanpa autentikasi akun; opsional kode kelas lewat header `X-Gradika-Kode` (= `TUTOR_ACCESS_CODE`). Asal yang diizinkan: `https://localhost` (APK), `null` (berkas lab), `http://localhost:5173`, dan tambahan `CORS_ORIGIN`. Batas 60 permintaan/menit per IP (`TUTOR_RATE_PER_MIN`).
+
+### `GET /v1/tutor/status` — publik
+**200** → `{ "configured": false, "provider": null, "model": null, "needsCode": false }` (tidak pernah memuat API KEY).
+
+### `POST /v1/tutor` — publik (opsional kode kelas)
+```json
+{
+  "helpKind": "cek",
+  "question": "(hanya untuk helpKind tanya, ≤ 200 karakter)",
+  "item": { "id": "M4-S3-P1", "format": "two_point", "stem": "…", "solutionSteps": ["…"], "answerText": "−2" },
+  "student": { "answer": "Δy = −8, Δx = 0, m = ?", "attemptNo": 1, "hintsOpened": 0, "misconception": "…", "wrongStep": "…", "askedBefore": 0 },
+  "history": [{ "role": "siswa", "text": "…" }, { "role": "asisten", "text": "…" }]
+}
+```
+Semua objek **strict**: medan lain (mis. `name`, `class`, `researchCode`) → **400**. Email/nomor panjang dalam `question` disamarkan sebelum dikirim.
+**200** → `{ "ok": true, "reply": "≤ 60 kata, tanpa jawaban akhir", "provider": "groq", "level": 1 }`
+**Galat** (selalu dengan `message` ramah untuk siswa): `503 not_configured` (API KEY belum diisi), `400 invalid`, `403 forbidden` (kode kelas salah), `429 busy`, `502 bad_key`/`upstream`.
+
+## 9b. Supabase (sudah berjalan — pengumpulan data online)
+
+Menggantikan §2, §3, §6, dan §9 untuk kebutuhan penelitian, **tanpa server sendiri**. Aplikasi memanggil REST Supabase langsung (`apps/web/src/cloud/`, tanpa `@supabase/supabase-js`). Skema: `supabase/migrations/20261210000000_gradika_awal.sql`. Panduan pasang: [deployment.md](deployment.md) §7.
+
+Header: `apikey: <publishable/anon key>`. Untuk guru, ditambah `Authorization: Bearer <access_token>`.
+
+### Untuk HP siswa (tanpa login, peran `anon`)
+| Panggilan | Isi | Hasil |
+|---|---|---|
+| `POST /rest/v1/rpc/gradika_check_class` | `{ "p_class_code": "SMPN15-8A" }` | `true` / `false` |
+| `POST /rest/v1/rpc/gradika_upload` | `{ "p_class_code", "p_research_code", "p_submissions": [{ "kind": "pretest"\|"posttest"\|"survey", "submittedAt", "payload": <berkas gradika-tes-v2 / gradika-angket-v1> }], "p_events": [{ "clientEventId", "type", "clientTs", "payload" }] }` | `{ "submissions": n, "events": n }` (baris baru; kiriman ulang = 0) |
+
+Batas per panggilan: ≤ 5 berkas, ≤ 300 event, ≤ 1 MB. Galat dikirim sebagai `message`: `CLASS_NOT_FOUND`, `BAD_RESEARCH_CODE`, `BAD_INPUT`, `TOO_MANY`, `TOO_LARGE`. Peran `anon` **tidak** punya hak baca/tulis tabel.
+
+Kapan HP mengirim (`cloud/sync.ts`): 5 detik setelah aplikasi dibuka, saat kembali online, saat aplikasi dibuka lagi, tiap 5 menit, dan setelah tes/angket dikumpulkan. Event ditandai `synced: 1` setelah diterima. Berkas yang sudah terkirim dicatat di settings `cloudSent`.
+
+### Untuk guru/peneliti (login email + kata sandi, peran `authenticated`)
+| Panggilan | Keterangan |
+|---|---|
+| `POST /auth/v1/token?grant_type=password` | `{ email, password }` → `access_token`, `refresh_token` |
+| `POST /auth/v1/token?grant_type=refresh_token` | Memperpanjang sesi |
+| `GET /rest/v1/classes?select=code,name,created_at` | Kelas yang boleh dibaca akun ini |
+| `GET /rest/v1/submissions?class_code=eq.<kode>&order=submitted_at.asc` | Berkas tes & angket (berisi nama) |
+| `GET /rest/v1/events?class_code=eq.<kode>` | Catatan belajar (anonim). Berhalaman dengan header `Range: 0-999` |
+| `POST /rest/v1/rpc/gradika_create_class` | `{ p_code, p_name }` → kode kelas; akun pembuat otomatis mendapat akses. Galat `CLASS_EXISTS`, `BAD_CLASS_CODE`, `NOT_LOGGED_IN` |
+| `POST /rest/v1/rpc/gradika_delete_class_data` | `{ p_code }` → `{ submissions, events }` terhapus. Galat `FORBIDDEN` |
 
 ## 10. Kesehatan Sistem
 

@@ -182,6 +182,21 @@ export function LearningMapPage() {
         })}
       </ol>
 
+      <div className="grid gap-3 md:grid-cols-2">
+        <ExtraCard
+          to="/permainan"
+          icon="🎮"
+          title="Permainan"
+          text="Tebak Tanda & Cocokkan Gradien — tanpa batas waktu."
+        />
+        <ExtraCard
+          to="/progres"
+          icon="📈"
+          title="Progres belajarku"
+          text="Modul, latihan, dan 4 indikator literasi."
+        />
+      </div>
+
       <TestCard kind="posttest" status={tests.posttest} />
 
       {tests.posttest === 'selesai' && (
@@ -234,6 +249,36 @@ function TestCard({ kind, status }: { kind: TestKind; status: TestStatus }) {
       <span className="flex-1">
         <span className="block font-bold">{name}</span>
         <span className="block text-small">{label}</span>
+      </span>
+      <span aria-hidden className="text-h2 text-primary">
+        ›
+      </span>
+    </Link>
+  );
+}
+
+function ExtraCard({
+  to,
+  icon,
+  title,
+  text,
+}: {
+  to: string;
+  icon: string;
+  title: string;
+  text: string;
+}) {
+  return (
+    <Link
+      to={to}
+      className="flex items-center gap-3 rounded-card bg-surface p-3 shadow-sm ring-1 ring-mint-strong hover:bg-mint"
+    >
+      <span className="text-h1" aria-hidden>
+        {icon}
+      </span>
+      <span className="flex-1">
+        <span className="block font-bold">{title}</span>
+        <span className="block text-small text-muted">{text}</span>
       </span>
       <span aria-hidden className="text-h2 text-primary">
         ›

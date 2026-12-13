@@ -335,8 +335,22 @@ CI (GitHub Actions): lint → uji unit → validasi konten → build → E2E (36
 | ADR-5 | Tidak ada maju otomatis berbasis waktu | Langsung menjawab TW-4 (penjelasan terlalu cepat). | Autoplay seperti video. |
 | ADR-6 | Login siswa kode kelas + PIN | Melindungi data anak. | Email/Google login. |
 | ADR-7 | Sebelum server siap: data tes dikumpulkan lewat berkas JSON yang diunduh siswa & diimpor peneliti | Penelitian bisa berjalan tanpa backend; tetap offline-first & tanpa data pribadi. | Menunda uji coba sampai server selesai. |
+| ADR-8 | (10 Des 2026) Pengumpulan data online lewat **Supabase**: HP siswa memanggil fungsi `gradika_upload` (security definer) dengan publishable key; guru login & membaca dengan RLS; klien REST mini sendiri. Alur berkas (ADR-7) tetap sebagai cadangan. | Tanpa server sendiri; gratis; idempoten; HP siswa tidak bisa membaca data; APK tetap ringan. | Menyelesaikan API Fastify + Prisma (T-050…) — terlalu lama untuk jadwal skripsi; `@supabase/supabase-js` — terlalu besar untuk WebView lama (aturan 15). |
 
-## 13. Keadaan Implementasi Saat Ini (13 Nov 2026)
+## 13. Keadaan Implementasi Saat Ini (13 Nov 2026)### 13.0 Tambahan 27 Nov 2026 — Asisten AI & Suara
+
+| Bagian | Status |
+|---|---|
+| `apps/api/src/tutor/` | Inti Asisten AI (Zod strict, instruksi bertahap, pembersih balasan, penyamaran jawaban akhir, pembatas per IP). Penyedia: Groq `openai/gpt-oss-120b` (gratis) & Claude `claude-opus-5-5` (SDK resmi, effort rendah, *fallbacks*). 24 uji (HTTP ditiru). |
+| Server | `app.ts` (Fastify, `pnpm tutor:server`, membaca `apps/api/.env`, mencetak IP Wi‑Fi) & `worker.ts` (Cloudflare, `wrangler.toml`, `pnpm tutor:deploy`). Belum ada server yang diunggah; API KEY belum diisi. |
+| `apps/web/src/features/tutor/` | `TutorPanel` di `PracticeSession` (tertutup bawaan, 3 jenis bantuan + pertanyaan bebas, maks. 5/soal), `TutorSettings` di Halaman guru (§5). Event `tutor_*` di Dexie (dicadangkan). |
+| `apps/web/src/audio/` | `sfx.ts` (Web Audio, terbuka setelah sentuhan pertama), `speech.ts` (Web Speech di browser/lab; `@capacitor-community/text-to-speech` 5.1 di APK). `SpeakButton` di soal latihan, contoh beranimasi, dan eksplorasi garis. Pengaturan → Suara. |
+| Android | `usesCleartextTraffic` + `allowMixedContent` agar APK dapat memanggil server laptop `http://` di Wi‑Fi kelas. Tidak ada izin baru. |
+| Menunggu | Tahapan RMT (dokumen dosen), API KEY, uji di HP nyata. || Menunggu | Tahapan RMT (PDF dosen), permainan matematika, halaman progres. || Permainan | `/permainan` (terbuka setelah M2/M3), `/permainan/tanda`, `/permainan/gradien`; mesin `engine/game.ts` (mulberry32 berbenih). |
+| Progres | `/progres`; `engine/progress.ts` merangkum event (tanpa jawaban tes). |
+| `CoordinatePlane` | Grafik yang tidak bisa digeser melebar otomatis bila titik di luar ±6 (perbaikan: B(2, −7) di M4 sebelumnya tidak terlihat). |
+
+
 
 | Bagian | Status |
 |---|---|
@@ -349,6 +363,7 @@ CI (GitHub Actions): lint → uji unit → validasi konten → build → E2E (36
 | `PracticeSession` | Format: `graph`, `two_point`, `classify_sign`, `drag_point`, `integer`, `compare_steepness`. |
 | Mesin (`engine/`) | `grader`, `basicGraders`, `literacy`, `adaptive`, `timeline`, `lattice`, `research` — semuanya fungsi murni dengan uji unit. |
 | `apps/api` | Baru `/v1/health`. Login, sinkronisasi, dasbor, dan jendela tes menyusul (T-050 …). |
+| Supabase (10 Des 2026, ADR-8) | `supabase/migrations/20261210000000_gradika_awal.sql`: tabel `classes`, `class_access`, `submissions`, `events` + RLS + fungsi `gradika_upload`, `gradika_check_class`, `gradika_create_class`, `gradika_delete_class_data`. Klien: `cloud/supabase.ts` (REST), `cloud/sync.ts` (antrean, dicoba saat dibuka/online/tiap 5 menit/setelah kumpul), `cloud/teacher.ts`. UI: `features/cloud/CloudSettings.tsx` (Halaman guru 1b) & `CloudSendStatus.tsx` (layar selesai tes/angket, Pengaturan). Isi berkas tes/angket dibuat oleh `offline/files.ts` (sama untuk unduhan & unggahan). SQL diuji di PGlite (18 uji hak akses); belum diuji di proyek Supabase sungguhan. |
 | APK | Belum; butuh alamat web production lebih dulu (T-084). |
 
 Format berkas jawaban tes (`AssessmentSubmission`, `packages/shared`):

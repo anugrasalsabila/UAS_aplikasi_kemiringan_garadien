@@ -1,7 +1,8 @@
 // Halaman guru/peneliti (sementara, sebelum server & dasbor tersedia — T-092/T-093). Dilindungi PIN guru.
 // 1) Impor berkas jawaban tes dari siswa. 2) Nilai dihitung OTOMATIS dari isian terstruktur.
 // 3) Ringkasan: nilai, N-gain, skor per indikator, efisiensi. 4) Ekspor CSV (hanya kode peserta).
-// Data tersimpan di IndexedDB perangkat ini; tidak dikirim ke mana pun.
+// Data tersimpan di IndexedDB perangkat ini. Bagian 1b dapat MENGAMBIL data dari Supabase (hanya baca);
+// halaman ini tidak mengunggah apa pun.
 import { useEffect, useMemo, useState } from 'react';
 import type { AssessmentSubmission, LiteracyProcess, SurveySubmission } from '@gradika/shared';
 import { AppShell } from '../../components/AppShell';
@@ -26,6 +27,8 @@ import {
   type ImportedSurvey,
 } from '../../offline/db';
 import { SurveySummary } from './SurveySummary';
+import { CloudSettings } from '../cloud/CloudSettings';
+import { TutorSettings } from '../tutor/TutorSettings';
 import { setUnlockAllPref, unlockAllPref } from '../../prefs';
 import { STUDENT_PASSWORD } from '../../access';
 import { Review } from '../assessment/ResultsPage';
@@ -98,31 +101,35 @@ function ResearcherContent() {
     reload();
   }, []);
 
+  /** Simpan satu isi berkas (dari berkas siswa ATAU dari Supabase). false = format tidak dikenali. */
+  const importOne = async (data: unknown): Promise<boolean> => {
+    if (isSurvey(data)) {
+      await db.surveys.put({
+        ...data,
+        researchCode: data.researchCode.toUpperCase(),
+        importedAt: new Date().toISOString(),
+      });
+      return true;
+    }
+    if (!isSubmission(data)) return false;
+    const code = data.researchCode.toUpperCase();
+    await db.submissions.put({
+      ...data,
+      key: `${data.kind}:${code}`,
+      researchCode: code,
+      importedAt: new Date().toISOString(),
+    });
+    return true;
+  };
+
   const importFiles = async (files: FileList | null) => {
     if (!files) return;
     let ok = 0;
     const bad: string[] = [];
     for (const f of Array.from(files)) {
       try {
-        const data: unknown = JSON.parse(await f.text());
-        if (isSurvey(data)) {
-          await db.surveys.put({
-            ...data,
-            researchCode: data.researchCode.toUpperCase(),
-            importedAt: new Date().toISOString(),
-          });
-          ok++;
-          continue;
-        }
-        if (!isSubmission(data)) throw new Error('format');
-        const code = data.researchCode.toUpperCase();
-        await db.submissions.put({
-          ...data,
-          key: `${data.kind}:${code}`,
-          researchCode: code,
-          importedAt: new Date().toISOString(),
-        });
-        ok++;
+        if (await importOne(JSON.parse(await f.text()))) ok++;
+        else bad.push(f.name);
       } catch {
         bad.push(f.name);
       }
@@ -131,6 +138,20 @@ function ResearcherContent() {
       `${ok} berkas berhasil diimpor.` + (bad.length ? ` Tidak dikenali: ${bad.join(', ')}.` : ''),
     );
     reload();
+  };
+
+  /** Data dari Supabase: urut lama → baru, sehingga kiriman terbaru yang tersimpan. */
+  const importCloud = async (list: unknown[]): Promise<string> => {
+    let ok = 0;
+    let bad = 0;
+    for (const data of list) {
+      if (await importOne(data).catch(() => false)) ok++;
+      else bad++;
+    }
+    await reload();
+    return (
+      `${ok} jawaban/angket disimpan di perangkat ini.` + (bad ? ` ${bad} tidak dikenali.` : '')
+    );
   };
 
   const rows: Row[] = useMemo(() => {
@@ -264,6 +285,11 @@ function ResearcherContent() {
           className="block w-full text-small"
         />
         {message && <p className="rounded-btn bg-lemon px-3 py-2 text-small">{message}</p>}
+      </section>
+
+      <section className="space-y-2 rounded-card bg-surface p-4 shadow-sm ring-1 ring-mint-strong">
+        <h2 className="text-h2">1b. Atau ambil otomatis dari Supabase (online)</h2>
+        <CloudSettings onImport={importCloud} />
       </section>
 
       <section className="space-y-2 rounded-card bg-surface p-4 shadow-sm ring-1 ring-mint-strong">
@@ -435,6 +461,11 @@ function ResearcherContent() {
             </Button>
           </div>
         )}
+      </section>
+
+      <section className="space-y-2 rounded-card bg-surface p-4 shadow-sm ring-1 ring-mint-strong">
+        <h2 className="text-h2">5. Asisten AI</h2>
+        <TutorSettings />
       </section>
     </AppShell>
   );

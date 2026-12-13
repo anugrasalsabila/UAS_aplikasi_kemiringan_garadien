@@ -121,6 +121,26 @@ Setelah memakai aplikasi, siswa mampu:
 | **Self-explanation** | Pertanyaan pilihan singkat "Mengapa…?" setelah contoh, untuk melatih *menjelaskan* gradien. | TW-2 |
 | **Mengurangi beban afektif** | Tanpa batas waktu, tanpa skor publik, maksimal 5 soal per sesi, bahasa ramah. | TW-4 |
 
+### 5.1a Pemetaan fitur → jenis beban kognitif (IL / EL / GL)
+
+IL = beban intrinsik (kerumitan materi; **dikelola**, tidak dihilangkan) · EL = beban ekstrinsik (akibat cara penyajian; **dikurangi**) · GL = beban *germane* (usaha membangun skema; **didorong**). Diukur dengan rating satu ketukan per soal (`load_rated`, 1–9) dan angket Leppink (3 butir IL, 3 EL, 4 GL) setelah Tes Akhir.
+
+| Fitur | IL | EL | GL |
+|---|---|---|---|
+| Urutan M0 → M5, pra-pelatihan M0, modul terbuka berurutan | **Dikelola**: elemen baru masuk bertahap; prasyarat (koordinat, bilangan negatif) diaktifkan lebih dulu | — | — |
+| Satu layar satu ide, teks ≤ 40 kata, kalimat ≤ 15 kata | Dikelola | **Dikurangi**: tidak ada informasi bersaing di satu layar | — |
+| Jeda / Ulangi / Lanjut, tanpa maju otomatis (TW-4) | — | **Dikurangi**: siswa mengatur tempo sendiri | — |
+| Label menempel, Δx biru / Δy oranye, ● ■ | — | **Dikurangi**: tanpa *split-attention*, penanda konsisten | Didorong: warna menghubungkan grafik ↔ rumus |
+| Contoh lengkap → 1 kosong → 2 kosong → mandiri | **Dikelola** (*fading*) | Dikurangi di awal | **Didorong**: siswa melengkapi langkah sendiri |
+| Umpan balik letak kesalahan + 3 petunjuk bertahap | — | Dikurangi: siswa tidak menebak-nebak letak salah | **Didorong**: memperbaiki skema miskonsepsi |
+| Mesin adaptif (naik/turun tahap dari benar + rating beban) | **Dikelola**: tingkat kesulitan mengikuti kesiapan | — | — |
+| **Asisten AI** (F-40): tertutup bawaan, satu balasan, ≤ 60 kata, bantuan naik bertahap, tanpa jawaban akhir, maks. 5/soal | Dikelola: bantuan menyesuaikan kesulitan | **Dikurangi**: tidak menambah isi layar sampai diminta | **Didorong**: pertanyaan pancingan, siswa tetap menghitung sendiri |
+| **Narasi 🔊** (F-41): hanya saat ditekan, kecepatan bisa diatur | — | Dikurangi bagi siswa yang lambat membaca (modalitas); opsional agar tidak menimbulkan efek redundansi | — |
+| **Efek suara** (F-42): ≤ 0,5 detik, lembut, bisa dimatikan, tanpa musik | — | Dijaga rendah: hanya penanda benar/salah/selesai | Penguat umpan balik |
+| **Permainan** (F-43): terbuka setelah M2/M3, 5 ronde, tanpa waktu & peringkat | **Dikelola**: hanya konsep yang sudah dipelajari | Dikurangi: tanpa tekanan waktu | **Didorong**: latihan ambil (*retrieval*) dengan garis/target baru |
+| **Progres** (F-44): hanya diri sendiri, 4 indikator literasi | — | — | Didorong: refleksi diri (metakognisi) |
+| Maskot & hiasan diam hanya di layar non-belajar | — | Dijaga: tidak ada di layar materi/soal | — |
+
 ### 5.2 Literasi Matematis (PISA 2022)
 
 - **Indikator (sesuai kisi-kisi tes, lihat [research-plan.md](research-plan.md) §3):** Penalaran matematis (*reason*), Merumuskan (*formulate*), Menerapkan (*employ*), Menafsirkan & Mengevaluasi (*interpret*). Masing-masing bernilai maksimum 6; total 24.
@@ -251,6 +271,12 @@ Sesuai catatan laporan wawancara, setiap fitur memiliki bukti temuan, rasional t
 | TW-7 | Worked example & umpan balik elaboratif mendukung *germane load*. | F-17, F-21, F-22 | Memperbaiki kesalahan setelah membaca umpan balik. | % kesalahan (per jenis miskonsepsi) yang diperbaiki pada percobaan berikutnya. |
 | A-2 | Pra-pelatihan. | M0, F-18 | Membaca koordinat & mengurangi bilangan negatif dengan benar. | Skor prasyarat M0; frekuensi buka "Ingat lagi". |
 | A-1 | Kendala perangkat. | F-60, F-61, F-62 | Belajar tanpa terganggu sinyal. | Jumlah event tersinkron vs tertunda; keluhan uji coba. |
+| TW-7, TW-4 | *Scaffolding* bertahap & *fading*: bantuan naik sesuai kesulitan (percobaan salah, petunjuk dibuka), siswa tetap mengerjakan sendiri. | F-40 Asisten AI (latihan saja, online, bantuan "mulai → cek langkah → contoh serupa", maks. 5 per soal, tanpa jawaban akhir) | Memakai bantuan lalu memperbaiki langkah sendiri. | Event `tutor_requested`/`tutor_responded`; % soal benar setelah memakai Asisten; rating beban soal dengan vs tanpa Asisten. |
+| TW-3, TW-2 | Latihan ambil (*retrieval practice*) dan variasi contoh memperkuat skema; tanpa tekanan waktu (beban afektif rendah). | F-43 Permainan: "Tebak Tanda" (garis baru acak) & "Cocokkan Gradien" (letakkan B agar m tepat), 5 ronde | Menentukan tanda dari garis baru; menyusun Δy/Δx untuk gradien yang diminta. | `game_round_completed` (benar pertama kali, alasan salah: tanda/terlalu curam/terlalu landai). |
+| TW-7 | Refleksi diri (metakognisi) tanpa perbandingan sosial. | F-44 Progres belajarku (modul, latihan, 4 indikator literasi; skor tes hanya setelah Tes Akhir) | Mengenali bagian yang masih lemah. | Kunjungan halaman progres; angket butir kepraktisan. |
+| TW-4, TW-6 | Prinsip modalitas (kata lisan + gambar); kendali siswa atas tempo. Narasi **opsional & tidak otomatis** untuk menghindari efek redundansi. | F-41 Narasi 🔊 + kecepatan bicara; F-42 efek suara pendek benar/salah/selesai | Mendengarkan ulang bagian yang sulit dibaca, tanpa terganggu bunyi. | Angket respons (butir kenyamanan); keluhan "berisik" pada uji coba; beban EL. |
+
+> **Keputusan pemilik proyek, 27 Nov 2026:** suara (F-41, F-42) dan Asisten AI online (F-40) disetujui "asal tidak berlebihan dan tidak mengganggu konsentrasi siswa". Batasannya tertulis di [agents.md](agents.md) §2 aturan 7 & 12. Model pembelajaran RMT menunggu dokumen resmi dari dosen (SPADA) — tahapannya belum dipetakan dan tidak boleh dikarang.
 
 ## 10. Rencana Evaluasi (ADDIE)
 

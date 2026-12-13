@@ -6,11 +6,16 @@ import { HashRouter } from 'react-router-dom';
 import '@fontsource/atkinson-hyperlegible/400.css';
 import '@fontsource/atkinson-hyperlegible/700.css';
 import { App } from './App';
+import { initAudioUnlock } from './audio/sfx';
+import { startAutoSync } from './cloud/sync';
 import { initBackup } from './offline/backup';
 import './styles/index.css';
 
 // Cadangan otomatis & pemulihan dijalankan SEBELUM aplikasi tampil,
 // sehingga jawaban yang hilang dari penyimpanan utama sudah kembali saat siswa membuka aplikasi.
+// Suara baru boleh berbunyi setelah sentuhan pertama siswa.
+initAudioUnlock();
+
 initBackup()
   .then(({ restored }) => {
     if (restored) {
@@ -23,6 +28,8 @@ initBackup()
   })
   .catch(() => undefined)
   .finally(() => {
+    // Unggah ke Supabase bila guru sudah mengaturnya (diam saja bila belum).
+    startAutoSync();
     createRoot(document.getElementById('root')!).render(
       <StrictMode>
         <HashRouter>
